@@ -1,0 +1,1082 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>টাকা ব্যবস্থাপনা PRO — POS System</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+--p:#047857;--pd:#022c22;--pm:#059669;--pl:#10B981;--plr:#34D399;--plb:#6EE7B7;
+--pbg:#ECFDF5;--pbr:#A7F3D0;--pg:rgba(16,185,129,.25);
+--w:#fff;--g50:#F9FAFB;--g100:#F3F4F6;--g200:#E5E7EB;--g300:#D1D5DB;
+--g400:#9CA3AF;--g500:#6B7280;--g600:#4B5563;--g700:#374151;--g800:#1F2937;--g900:#111827;
+--red:#DC2626;--redbg:#FEF2F2;--redl:#FCA5A5;
+--orn:#D97706;--ornbg:#FFFBEB;
+--grn:#16A34A;--grnbg:#F0FDF4;
+--blu:#2563EB;--blubg:#EFF6FF;--blul:#93C5FD;
+--pnk:#DB2777;--pnkbg:#FDF2F8;--pnkl:#F9A8D4;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Noto Sans Bengali',sans-serif;background:var(--g50);color:var(--g900);overflow-x:hidden}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--pl);border-radius:10px}
+
+.amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.amb-o{position:absolute;border-radius:50%;filter:blur(90px);opacity:.1;animation:oF 22s ease-in-out infinite}
+.amb-o:nth-child(1){width:550px;height:550px;background:var(--pl);top:-180px;right:-120px}
+.amb-o:nth-child(2){width:420px;height:420px;background:var(--pnkl);bottom:-120px;left:-100px;animation-delay:-8s}
+.amb-o:nth-child(3){width:350px;height:350px;background:var(--blul);top:45%;left:45%;animation-delay:-15s}
+@keyframes oF{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(35px,-45px) scale(1.1)}50%{transform:translate(-25px,35px) scale(.95)}75%{transform:translate(45px,25px) scale(1.05)}}
+
+.abg{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px;position:relative}
+.abg::before{content:'';position:absolute;inset:0;background:linear-gradient(160deg,#011a14 0%,#022c22 25%,#064E3B 50%,#047857 75%,#059669 100%);z-index:0}
+.abg::after{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.025'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");z-index:1}
+.acard{position:relative;z-index:2;background:rgba(255,255,255,.97);backdrop-filter:blur(30px);border-radius:26px;box-shadow:0 35px 90px rgba(0,0,0,.35),0 0 0 1px rgba(255,255,255,.08);width:100%;max-width:480px;overflow:hidden;animation:aIn .8s cubic-bezier(.16,1,.3,1)}
+@keyframes aIn{from{opacity:0;transform:translateY(45px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+.ahdr{background:linear-gradient(135deg,var(--pd),var(--pm),var(--pl),var(--plr));padding:34px 28px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.ahdr::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='40' cy='40' r='3.5'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.ahdr .li{width:68px;height:68px;background:rgba(255,255,255,.12);backdrop-filter:blur(12px);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;font-size:30px;animation:lF 3s ease-in-out infinite;border:1px solid rgba(255,255,255,.15);position:relative}
+@keyframes lF{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.atabs{display:flex;background:var(--g50);padding:4px;margin:20px 24px 0;border-radius:14px}
+.atab{flex:1;padding:13px;text-align:center;font-weight:600;font-size:13.5px;color:var(--g500);cursor:pointer;transition:all .35s cubic-bezier(.16,1,.3,1);border-radius:11px;user-select:none}
+.atab.active{color:#fff;background:var(--p);box-shadow:0 4px 16px var(--pg);transform:scale(1.02)}
+.aform{padding:24px 24px 30px}
+.aform input,.aform select{transition:all .3s cubic-bezier(.16,1,.3,1)}
+.aform input:focus,.aform select:focus{transform:translateY(-2px);box-shadow:0 8px 28px rgba(4,120,87,.1)}
+
+.sb{width:272px;min-height:100vh;position:fixed;left:0;top:0;z-index:40;transition:transform .4s cubic-bezier(.16,1,.3,1);overflow-y:auto;overflow-x:hidden}
+.sb-in{min-height:100vh;background:linear-gradient(180deg,#011a14 0%,#022c22 40%,#064E3B 100%);position:relative}
+.sb-in::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M20 20.5V18H0v-2h20v-2l2 3.5-2 3z'/%3E%3C/g%3E%3C/svg%3E")}
+.sb-brand{padding:24px 20px 16px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sb-brand .bb{display:flex;align-items:center;gap:13px}
+.sb-brand .bi{width:46px;height:46px;background:linear-gradient(135deg,var(--pl),var(--plr));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;box-shadow:0 8px 22px rgba(16,185,129,.3);animation:lF 3s ease-in-out infinite;flex-shrink:0}
+.sb-brand .bt{color:#fff;font-weight:800;font-size:15.5px}.sb-brand .bs{color:rgba(255,255,255,.35);font-size:10.5px;margin-top:2px}
+.nsec{padding:14px 10px 6px;position:relative}
+.nsl{font-size:9.5px;text-transform:uppercase;letter-spacing:1.8px;color:rgba(255,255,255,.2);font-weight:700;padding:0 14px 9px}
+.ni{display:flex;align-items:center;gap:12px;padding:11px 15px;color:rgba(255,255,255,.5);cursor:pointer;transition:all .3s cubic-bezier(.16,1,.3,1);border-left:3px solid transparent;border-radius:0 12px 12px 0;font-size:13.5px;font-weight:500;margin-bottom:2px;position:relative;user-select:none}
+.ni:hover{color:rgba(255,255,255,.88);background:rgba(255,255,255,.05);border-left-color:rgba(255,255,255,.15);padding-left:19px}
+.ni.active{color:#fff;background:rgba(255,255,255,.09);border-left-color:var(--plr);font-weight:700;box-shadow:inset 0 0 30px rgba(16,185,129,.04)}
+.ni.active::after{content:'';position:absolute;right:12px;width:6px;height:6px;border-radius:50%;background:var(--plr);box-shadow:0 0 10px var(--plr);animation:nD 2s ease-in-out infinite}
+@keyframes nD{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+.ni i{width:22px;text-align:center;font-size:14.5px;transition:transform .3s}.ni:hover i{transform:scale(1.15)}
+.sb-ft{position:absolute;bottom:0;left:0;right:0;padding:16px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.35));border-top:1px solid rgba(255,255,255,.05)}
+.sb-user{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.sb-av{width:38px;height:38px;background:linear-gradient(135deg,var(--pl),var(--plr));border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:14px;box-shadow:0 4px 12px rgba(16,185,129,.25);flex-shrink:0}
+.sb-lo{width:100%;padding:10px;background:rgba(255,255,255,.05);color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.06);border-radius:12px;cursor:pointer;font-size:12.5px;font-family:'Noto Sans Bengali',sans-serif;transition:all .3s;display:flex;align-items:center;justify-content:center;gap:7px}
+.sb-lo:hover{background:rgba(220,38,38,.18);border-color:rgba(220,38,38,.25);color:#fff;transform:translateY(-2px);box-shadow:0 6px 20px rgba(220,38,38,.12)}
+
+.mc{margin-left:272px;min-height:100vh;position:relative;z-index:1;transition:margin .4s cubic-bezier(.16,1,.3,1)}
+.ps{display:none}.ps.active{display:block;animation:pI .5s cubic-bezier(.16,1,.3,1)}
+@keyframes pI{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+
+.cd{background:var(--w);border-radius:18px;border:1px solid rgba(0,0,0,.035);box-shadow:0 1px 3px rgba(0,0,0,.025),0 8px 26px rgba(0,0,0,.018);transition:all .4s cubic-bezier(.16,1,.3,1);position:relative;overflow:hidden}
+.cd::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.8),transparent)}
+.cd:hover{box-shadow:0 4px 14px rgba(0,0,0,.04),0 22px 55px rgba(0,0,0,.055);transform:translateY(-3px)}
+
+.sc{position:relative;overflow:hidden;cursor:default;border:none}
+.sc::after{content:'';position:absolute;right:-20px;bottom:-20px;width:100px;height:100px;border-radius:50%;opacity:.05;transition:all .5s}
+.sc:hover{transform:translateY(-7px) scale(1.01)}.sc:hover::after{transform:scale(1.5);opacity:.1}
+.si{width:50px;height:50px;border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:21px;margin-bottom:14px;transition:all .4s}
+.sc:hover .si{transform:scale(1.12) rotate(-6deg)}
+.sv{font-size:27px;font-weight:900;letter-spacing:-.5px;line-height:1.1}
+.sl{font-size:12px;font-weight:600;color:var(--g500);margin-bottom:2px}
+.ss{font-size:11px;color:var(--g400);margin-top:8px;display:flex;align-items:center;gap:5px}
+
+.bt{padding:11px 22px;border-radius:12px;border:none;cursor:pointer;font-weight:600;font-size:14px;font-family:'Noto Sans Bengali',sans-serif;transition:all .35s cubic-bezier(.16,1,.3,1);display:inline-flex;align-items:center;gap:8px;position:relative;overflow:hidden}
+.bt::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.14),transparent);opacity:0;transition:opacity .3s}
+.bt:hover::after{opacity:1}
+.bt-p{background:linear-gradient(135deg,var(--p),var(--pm));color:#fff;box-shadow:0 4px 16px var(--pg)}
+.bt-p:hover{transform:translateY(-3px);box-shadow:0 9px 32px rgba(4,120,87,.35)}
+.bt-o{background:transparent;color:var(--p);padding:10px 18px;border:2px solid var(--pbr)}
+.bt-o:hover{background:var(--pbg);border-color:var(--p);transform:translateY(-2px);box-shadow:0 6px 22px rgba(4,120,87,.1)}
+.bt-d{background:linear-gradient(135deg,var(--red),#EF4444);color:#fff;box-shadow:0 4px 16px rgba(220,38,38,.18)}
+.bt-d:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(220,38,38,.28)}
+.bt-s{padding:7px 13px;font-size:12px;border-radius:9px;gap:5px}
+.bt-g{background:transparent;color:var(--g500);padding:10px 18px;border:1.5px solid var(--g200)}
+.bt-g:hover{color:var(--g900);border-color:var(--g300);background:var(--g50);transform:translateY(-1px)}
+.bt-w{background:linear-gradient(135deg,var(--orn),#F59E0B);color:#fff;box-shadow:0 4px 16px rgba(217,119,6,.18)}
+.bt-w:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(217,119,6,.28)}
+
+.fg{position:relative}
+.fl{display:block;font-size:12.5px;font-weight:700;color:var(--g600);margin-bottom:7px;letter-spacing:.2px}
+.fi{width:100%;padding:12px 16px;border:2px solid var(--g200);border-radius:12px;font-size:14px;transition:all .35s cubic-bezier(.16,1,.3,1);background:var(--w);color:var(--g900);font-family:'Noto Sans Bengali',sans-serif}
+.fi:focus{outline:none;border-color:var(--pl);box-shadow:0 0 0 4px rgba(16,185,129,.1),0 8px 28px rgba(4,120,87,.07);transform:translateY(-2px)}
+.fi::placeholder{color:var(--g400);font-size:13px}
+select.fi{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;padding-right:36px}
+.fi-ro{background:var(--g50)!important;cursor:not-allowed!important;color:var(--g600)!important;border-color:var(--g200)!important}
+.fi-ro:focus{box-shadow:none!important;transform:none!important;border-color:var(--g200)!important}
+
+.tw{overflow-x:auto;border-radius:14px;border:1px solid var(--g100)}
+table{width:100%;border-collapse:collapse}
+thead th{background:linear-gradient(135deg,var(--pbg),#f0fdf8);color:var(--pd);font-weight:700;font-size:11.5px;padding:13px 15px;text-align:left;white-space:nowrap;border-bottom:2px solid var(--pbr);text-transform:uppercase;letter-spacing:.5px}
+tbody td{padding:13px 15px;font-size:13px;border-bottom:1px solid var(--g100);vertical-align:middle;transition:background .2s}
+tbody tr{transition:all .25s}
+tbody tr:hover{background:linear-gradient(90deg,var(--pbg),rgba(236,253,245,.25))}
+tbody tr:hover td{border-bottom-color:var(--pbr)}
+tbody tr:last-child td{border-bottom:none}
+
+.bdg{padding:5px 12px;border-radius:20px;font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:5px;letter-spacing:.2px;transition:all .3s;white-space:nowrap}
+.bdg:hover{transform:scale(1.05)}
+.bdg-p{background:linear-gradient(135deg,var(--ornbg),#fef3c7);color:var(--orn);box-shadow:0 2px 8px rgba(217,119,6,.08)}
+.bdg-c{background:linear-gradient(135deg,var(--grnbg),#dcfce7);color:var(--grn);box-shadow:0 2px 8px rgba(22,163,74,.08)}
+.bdg-b{background:linear-gradient(135deg,var(--blubg),#dbeafe);color:var(--blu);box-shadow:0 2px 8px rgba(37,99,235,.08)}
+.bdg-l{background:linear-gradient(135deg,var(--pnkbg),#fce7f3);color:var(--pnk);box-shadow:0 2px 8px rgba(219,39,119,.08)}
+.bdg-s{background:linear-gradient(135deg,var(--pbg),#d1fae5);color:var(--p);box-shadow:0 2px 8px rgba(4,120,87,.08)}
+
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:100;display:none;align-items:center;justify-content:center;backdrop-filter:blur(10px)}
+.mo.show{display:flex;animation:mF .3s ease}
+@keyframes mF{from{opacity:0}to{opacity:1}}
+.mb{background:var(--w);border-radius:24px;max-width:580px;width:94%;max-height:88vh;overflow-y:auto;animation:mIn .4s cubic-bezier(.16,1,.3,1);box-shadow:0 30px 80px rgba(0,0,0,.28),0 0 0 1px rgba(255,255,255,.08)}
+@keyframes mIn{from{opacity:0;transform:scale(.87) translateY(32px)}to{opacity:1;transform:scale(1) translateY(0)}}
+
+.tc{position:fixed;top:24px;right:24px;z-index:200;display:flex;flex-direction:column;gap:12px;pointer-events:none}
+.tt{padding:16px 22px;border-radius:14px;color:#fff;font-size:13.5px;font-weight:600;animation:tIn .4s cubic-bezier(.16,1,.3,1);display:flex;align-items:center;gap:12px;box-shadow:0 12px 38px rgba(0,0,0,.22);min-width:300px;backdrop-filter:blur(10px);position:relative;overflow:hidden;pointer-events:auto}
+.tt::before{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.1),transparent)}
+.tt-s{background:linear-gradient(135deg,#059669,#10B981)}.tt-e{background:linear-gradient(135deg,#DC2626,#EF4444)}.tt-w{background:linear-gradient(135deg,#D97706,#F59E0B)}
+.tt i{font-size:18px;position:relative;z-index:1}.tt span{position:relative;z-index:1}
+@keyframes tIn{from{opacity:0;transform:translateX(60px) scale(.9)}to{opacity:1;transform:translateX(0) scale(1)}}
+
+.pd{width:8px;height:8px;border-radius:50%;animation:pu 1.5s ease-in-out infinite;flex-shrink:0}
+@keyframes pu{0%,100%{opacity:1;box-shadow:0 0 0 0 currentColor}50%{opacity:.5;box-shadow:0 0 0 4px transparent}}
+
+.gl{height:3px;background:linear-gradient(90deg,transparent,var(--pl),var(--plr),var(--pl),transparent);border-radius:2px;position:relative;overflow:hidden}
+.gl::after{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);animation:gs 3s ease-in-out infinite}
+@keyframes gs{0%{left:-100%}100%{left:200%}}
+
+.hb{display:none;position:fixed;top:16px;left:16px;z-index:50;background:linear-gradient(135deg,var(--p),var(--pm));color:#fff;width:46px;height:46px;border-radius:14px;border:none;cursor:pointer;font-size:18px;align-items:center;justify-content:center;box-shadow:0 6px 22px var(--pg);transition:all .3s}
+.hb:hover{transform:scale(1.06)}
+.sbo{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:35;backdrop-filter:blur(4px)}
+.sbo.show{display:block;animation:mF .3s ease}
+
+.mrq-wrap{background:linear-gradient(90deg,var(--pd),#064E3B,var(--p),#064E3B,var(--pd));padding:10px 0;position:relative;overflow:hidden}
+.mrq-wrap::before,.mrq-wrap::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
+.mrq-wrap::before{left:0;background:linear-gradient(90deg,var(--pd),transparent)}
+.mrq-wrap::after{right:0;background:linear-gradient(270deg,var(--pd),transparent)}
+.mrq{display:flex;white-space:nowrap;animation:scroll 50s linear infinite}
+.mrq:hover{animation-play-state:paused}
+.mrq-i{display:inline-flex;align-items:center;gap:10px;margin-right:40px;padding:0 16px;color:rgba(255,255,255,.9);font-size:13px;font-weight:500}
+.mrq-i .mrc{padding:4px 12px;border-radius:8px;font-weight:700;font-size:12px}
+.mrc-g{background:rgba(22,163,74,.25);color:#86efac}.mrc-r{background:rgba(220,38,38,.25);color:#fca5a5}.mrc-b{background:rgba(59,130,246,.25);color:#93c5fd}.mrc-o{background:rgba(245,158,11,.25);color:#fcd34d}.mrc-p{background:rgba(236,72,153,.25);color:#f9a8d4}
+@keyframes scroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+
+.es{text-align:center;padding:55px 20px;color:var(--g400)}
+.es i{font-size:52px;margin-bottom:16px;opacity:.15;display:block;animation:eF 4s ease-in-out infinite}
+@keyframes eF{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+.es p{font-size:14.5px;font-weight:500}
+
+.inv{position:fixed;left:-10000px;top:0;width:430px;background:#fff;font-family:'Noto Sans Bengali',sans-serif}
+
+.ph{padding:28px 28px 10px;position:relative}
+.pt{font-size:25px;font-weight:900;color:var(--g900);letter-spacing:-.5px;display:flex;align-items:center;gap:12px}
+.pt .ti{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;transition:all .4s;flex-shrink:0}
+.pt:hover .ti{transform:rotate(-8deg) scale(1.1)}
+.pst{color:var(--g400);font-size:13.5px;margin-top:5px;font-weight:400}
+
+.ab{display:flex;gap:5px}.ab .bt-s{opacity:.65;transition:all .25s}.ab .bt-s:hover{opacity:1;transform:scale(1.1)}
+
+.stg>*{opacity:0;animation:sU .5s cubic-bezier(.16,1,.3,1) forwards}
+.stg>*:nth-child(1){animation-delay:.04s}.stg>*:nth-child(2){animation-delay:.08s}.stg>*:nth-child(3){animation-delay:.12s}.stg>*:nth-child(4){animation-delay:.16s}.stg>*:nth-child(5){animation-delay:.2s}.stg>*:nth-child(6){animation-delay:.24s}
+@keyframes sU{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+
+.pal{width:95px;height:95px;background:linear-gradient(135deg,var(--pd),var(--plr));border-radius:26px;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:#fff;font-size:38px;font-weight:900;box-shadow:0 14px 40px rgba(4,120,87,.22);transition:all .5s;position:relative}
+.pal:hover{transform:rotate(-5deg) scale(1.06);box-shadow:0 18px 50px rgba(4,120,87,.32)}
+.pal::after{content:'';position:absolute;inset:-3px;border-radius:29px;background:linear-gradient(135deg,var(--plr),var(--p),var(--pd));z-index:-1;opacity:.25;filter:blur(8px)}
+
+.sdc{background:linear-gradient(135deg,var(--pbg),#f0fdf8);border:1.5px solid var(--pbr);border-radius:14px;padding:20px;position:relative;overflow:hidden}
+.sdc::before{content:'';position:absolute;top:0;right:0;width:80px;height:80px;background:var(--plr);opacity:.07;border-radius:0 0 0 80px}
+
+.rtc{font-size:11px;color:rgba(255,255,255,.5);text-align:center;margin-top:6px;letter-spacing:.5px}
+
+.vc-box{background:linear-gradient(135deg,var(--pbg),#f0fdf8);border:2px solid var(--pbr);border-radius:16px;padding:22px;position:relative;overflow:hidden}
+.vc-box::before{content:'';position:absolute;top:-15px;right:-15px;width:70px;height:70px;border-radius:50%;background:var(--plr);opacity:.1}
+.vc-display{font-size:28px;font-weight:900;letter-spacing:6px;color:var(--pd);text-align:center;padding:12px 0;font-family:'Courier New',monospace;user-select:all;position:relative;z-index:1}
+.vc-masked{font-size:28px;font-weight:900;letter-spacing:4px;color:var(--g400);text-align:center;padding:12px 0;font-family:'Courier New',monospace;position:relative;z-index:1}
+.vc-toggle{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;cursor:pointer;color:var(--pm);font-size:13px;font-weight:600;transition:all .3s;position:relative;z-index:1;user-select:none;border:none;background:none;font-family:'Noto Sans Bengali',sans-serif}
+.vc-toggle:hover{color:var(--p);transform:scale(1.03)}
+
+@media(max-width:768px){
+.sb{transform:translateX(-100%)}.sb.open{transform:translateX(0)}
+.mc{margin-left:0}.hb{display:flex}
+table{font-size:11.5px}th,td{padding:10px 10px}
+.ph{padding:22px 16px 8px}.pt{font-size:21px}
+.sv{font-size:22px}.mrq-i{font-size:11.5px;margin-right:28px}
+.ab{flex-wrap:wrap}
+}
+*:focus-visible{outline:2px solid var(--pl);outline-offset:2px;border-radius:4px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+
+<div class="amb"><div class="amb-o"></div><div class="amb-o"></div><div class="amb-o"></div></div>
+<div class="tc" id="TC"></div>
+<button class="hb" id="hbB" onclick="tgSB()" aria-label="মেনু"><i class="fas fa-bars"></i></button>
+<div class="sbo" id="sbO" onclick="tgSB()"></div>
+
+<!-- ===== অথেনটিকেশন ===== -->
+<div id="authP" class="abg">
+<div class="acard">
+<div class="ahdr">
+<div class="li"><i class="fas fa-wallet"></i></div>
+<h1 style="font-size:24px;font-weight:900;position:relative">টাকা ব্যবস্থাপনা PRO</h1>
+<p style="font-size:12.5px;opacity:.7;margin-top:7px;position:relative">উন্নত ধার লেনদেন ব্যবস্থাপনা সিস্টেম</p>
+</div>
+<div class="atabs">
+<div class="atab active" onclick="sAT('login')">লগইন</div>
+<div class="atab" onclick="sAT('signup')">সাইনআপ</div>
+<div class="atab" onclick="sAT('forgot')">পাসওয়ার্ড ভুলেছেন?</div>
+</div>
+<div class="aform" id="fLogin">
+<div class="fg" style="margin-bottom:16px"><label class="fl">ইমেইল</label><input type="email" id="lE" class="fi" placeholder="আপনার ইমেইল লিখুন"></div>
+<div class="fg" style="margin-bottom:22px"><label class="fl">পাসওয়ার্ড</label><input type="password" id="lP" class="fi" placeholder="পাসওয়ার্ড লিখুন"></div>
+<button class="bt bt-p" style="width:100%;justify-content:center;padding:14px;font-size:15px;border-radius:14px" onclick="hLogin()"><i class="fas fa-sign-in-alt"></i> লগইন করুন</button>
+</div>
+<div class="aform" id="fSignup" style="display:none">
+<div class="fg" style="margin-bottom:13px"><label class="fl">পুরো নাম</label><input type="text" id="sN" class="fi" placeholder="আপনার নাম লিখুন"></div>
+<div class="fg" style="margin-bottom:13px"><label class="fl">ইমেইল</label><input type="email" id="sE" class="fi" placeholder="ইমেইল লিখুন"></div>
+<div class="fg" style="margin-bottom:13px"><label class="fl">ফোন নম্বর</label><input type="tel" id="sPh" class="fi" placeholder="ফোন নম্বর লিখুন"></div>
+<div class="fg" style="margin-bottom:13px"><label class="fl">ঠিকানা</label><input type="text" id="sAd" class="fi" placeholder="ঠিকানা লিখুন"></div>
+<div class="fg" style="margin-bottom:13px"><label class="fl">পাসওয়ার্ড</label><input type="password" id="sP" class="fi" placeholder="কমপক্ষে ৬ ডিজিট"></div>
+<div class="fg" style="margin-bottom:20px"><label class="fl">ভেরিফিকেশন কোড <span style="color:var(--g400);font-weight:400">(পাসওয়ার্ড রিসেটের জন্য)</span></label><input type="text" id="sVC" class="fi" placeholder="৪-১০ ডিজিট কোড সেট করুন" maxlength="10"></div>
+<button class="bt bt-p" style="width:100%;justify-content:center;padding:14px;font-size:15px;border-radius:14px" onclick="hSignup()"><i class="fas fa-user-plus"></i> একাউন্ট তৈরি করুন</button>
+</div>
+<div class="aform" id="fForgot" style="display:none">
+<div style="text-align:center;margin-bottom:22px">
+<div style="width:64px;height:64px;background:var(--ornbg);border-radius:18px;display:flex;align-items:center;justify-content:center;margin:0 auto 14px"><i class="fas fa-key" style="font-size:26px;color:var(--orn)"></i></div>
+<h3 style="font-size:17px;font-weight:800">পাসওয়ার্ড পুনরুদ্ধার</h3>
+<p style="font-size:12.5px;color:var(--g500);margin-top:6px">আপনার সাইনআপের সময় সেট করা ভেরিফিকেশন কোড দিন</p>
+</div>
+<div id="forgotStep1">
+<div class="fg" style="margin-bottom:16px"><label class="fl">ইমেইল</label><input type="email" id="fE" class="fi" placeholder="আপনার ইমেইল লিখুন"></div>
+<button class="bt bt-w" style="width:100%;justify-content:center;padding:13px;font-size:14px;border-radius:13px" onclick="hForgotStep1()"><i class="fas fa-search"></i> একাউন্ট খুঁজুন</button>
+</div>
+<div id="forgotStep2" style="display:none">
+<div style="background:var(--blubg);border:1.5px solid var(--blul);border-radius:12px;padding:14px;margin-bottom:18px;font-size:13px;display:flex;align-items:center;gap:10px"><i class="fas fa-user" style="color:var(--blu)"></i> <strong id="fUName">—</strong></div>
+<div class="fg" style="margin-bottom:16px"><label class="fl">ভেরিফিকেশন কোড</label><input type="text" id="fVC" class="fi" placeholder="আপনার ভেরিফিকেশন কোড দিন" maxlength="10"></div>
+<div class="fg" style="margin-bottom:16px"><label class="fl">নতুন পাসওয়ার্ড</label><input type="password" id="fNP" class="fi" placeholder="কমপক্ষে ৬ ডিজিট নতুন পাসওয়ার্ড"></div>
+<div class="fg" style="margin-bottom:20px"><label class="fl">নতুন পাসওয়ার্ড নিশ্চিত</label><input type="password" id="fCP" class="fi" placeholder="আবার লিখুন"></div>
+<div style="display:flex;gap:10px">
+<button class="bt bt-g" style="flex:1;justify-content:center" onclick="sAT('forgot')"><i class="fas fa-arrow-left"></i> পেছনে</button>
+<button class="bt bt-p" style="flex:1;justify-content:center" onclick="hForgotStep2()"><i class="fas fa-check"></i> পরিবর্তন</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<!-- ===== মেইন অ্যাপ ===== -->
+<div id="mApp" style="display:none">
+<aside class="sb" id="sb">
+<div class="sb-in">
+<div class="sb-brand">
+<div class="bb">
+<div class="bi"><i class="fas fa-wallet"></i></div>
+<div><div class="bt">টাকা ব্যবস্থাপনা</div><div class="bs">POS Pro v3.0</div></div>
+</div>
+<div class="rtc" id="rtc"></div>
+</div>
+<nav class="nsec"><div class="nsl">মেনু</div>
+<div class="ni active" data-p="home" onclick="nav('home')"><i class="fas fa-home"></i> হোম</div>
+<div class="ni" data-p="profile" onclick="nav('profile')"><i class="fas fa-user-circle"></i> প্রোফাইল</div>
+</nav>
+<nav class="nsec"><div class="nsl">লেনদেন</div>
+<div class="ni" data-p="borrow" onclick="nav('borrow')"><i class="fas fa-hand-holding-dollar"></i> ধার নেওয়া</div>
+<div class="ni" data-p="lend" onclick="nav('lend')"><i class="fas fa-money-bill-transfer"></i> ধার দেওয়া</div>
+<div class="ni" data-p="settle" onclick="nav('settle')"><i class="fas fa-circle-check"></i> ধার পরিশোধ</div>
+</nav>
+<nav class="nsec"><div class="nsl">বিশ্লেষণ</div>
+<div class="ni" data-p="report" onclick="nav('report')"><i class="fas fa-chart-pie"></i> রিপোর্ট</div>
+</nav>
+<div class="sb-ft">
+<div class="sb-user"><div class="sb-av" id="sAv">উ</div><div><div style="color:#fff;font-size:12.5px;font-weight:700" id="sNm">ব্যবহারকারী</div><div style="color:rgba(255,255,255,.35);font-size:10.5px" id="sEm">email@example.com</div></div></div>
+<button class="sb-lo" onclick="hLogout()"><i class="fas fa-right-from-bracket"></i> লগআউট</button>
+</div>
+</div>
+</aside>
+
+<div class="mc" id="mC">
+<div class="mrq-wrap" id="marqueeWrap"><div class="mrq" id="marquee"></div></div>
+
+<!-- হোম -->
+<section class="ps active" id="pg-home">
+<div class="ph"><div class="pt"><div class="ti" style="background:var(--pbg);color:var(--p)"><i class="fas fa-home"></i></div> স্বাগতম!</div><p class="pst" id="hG">টাকা ব্যবস্থাপনা সিস্টেমে আপনাকে স্বাগতম</p></div>
+<div class="gl" style="margin:0 28px 22px"></div>
+<div style="padding:0 28px 28px">
+<div class="stg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:16px;margin-bottom:26px" id="hSt"></div>
+<div class="stg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:13px;margin-bottom:28px">
+<button class="bt bt-p" style="justify-content:center;padding:15px;border-radius:15px;font-size:14.5px" onclick="nav('borrow')"><i class="fas fa-hand-holding-dollar"></i> ধার নিন</button>
+<button class="bt bt-o" style="justify-content:center;padding:15px;border-radius:15px;font-size:14.5px" onclick="nav('lend')"><i class="fas fa-money-bill-transfer"></i> ধার দিন</button>
+<button class="bt bt-g" style="justify-content:center;padding:15px;border-radius:15px;font-size:14.5px;color:var(--pd);border-color:var(--pbr)" onclick="nav('settle')"><i class="fas fa-circle-check"></i> পরিশোধ করুন</button>
+<button class="bt bt-g" style="justify-content:center;padding:15px;border-radius:15px;font-size:14.5px;color:var(--orn);border-color:#fde68a" onclick="nav('report')"><i class="fas fa-chart-pie"></i> রিপোর্ট দেখুন</button>
+</div>
+<div class="cd" style="padding:22px">
+<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:10px"><h3 style="font-size:16px;font-weight:800;display:flex;align-items:center;gap:9px"><i class="fas fa-clock-rotate-left" style="color:var(--pl);font-size:14px"></i> সাম্প্রতিক লেনদেন</h3><button class="bt bt-o bt-s" onclick="nav('report')">সব দেখুন <i class="fas fa-arrow-right" style="font-size:9px"></i></button></div>
+<div id="hRT"></div>
+</div>
+</div>
+</section>
+
+<!-- প্রোফাইল -->
+<section class="ps" id="pg-profile">
+<div class="ph"><div class="pt"><div class="ti" style="background:var(--blubg);color:var(--blu)"><i class="fas fa-user-circle"></i></div> প্রোফাইল</div><p class="pst">তথ্য দেখুন ও সম্পাদনা করুন</p></div>
+<div class="gl" style="margin:0 28px 22px"></div>
+<div style="padding:0 28px 28px">
+<div class="cd stg" style="padding:32px">
+<div class="pal" id="pAv">উ</div>
+<h3 style="font-size:22px;font-weight:800;text-align:center" id="pDN">ব্যবহারকারী</h3>
+<p style="color:var(--g400);font-size:12.5px;text-align:center;margin-top:3px;margin-bottom:26px" id="pDE">email@example.com</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px">
+<div class="fg"><label class="fl">পুরো নাম</label><input type="text" id="pNm" class="fi"></div>
+<div class="fg"><label class="fl">ফোন নম্বর</label><input type="tel" id="pPh" class="fi"></div>
+<div class="fg"><label class="fl">ইমেইল</label><input type="email" id="pEm" class="fi fi-ro" readonly></div>
+<div class="fg"><label class="fl">ঠিকানা</label><input type="text" id="pAd" class="fi"></div>
+</div>
+<button class="bt bt-p" onclick="hPU()"><i class="fas fa-save"></i> আপডেট করুন</button>
+</div>
+
+<!-- ভেরিফিকেশন কোড ডিসপ্লে -->
+<div class="cd stg" style="padding:28px;margin-top:20px">
+<h3 style="font-size:16px;font-weight:800;margin-bottom:6px;display:flex;align-items:center;gap:10px;color:var(--pm)"><i class="fas fa-shield-halved"></i> আপনার ভেরিফিকেশন কোড</h3>
+<p style="font-size:12.5px;color:var(--g500);margin-bottom:20px">এই কোড ব্যবহার করে আপনি পাসওয়ার্ড পুনরুদ্ধার করতে পারবেন। নিরাপত্তার জন্য গোপন রাখুন।</p>
+<div class="vc-box" id="vcBox">
+<div id="vcShowArea"></div>
+<button class="vc-toggle" id="vcToggleBtn" onclick="tgVCShow()">
+<i class="fas fa-eye" id="vcEyeIcon"></i>
+<span id="vcToggleText">কোড দেখুন</span>
+</button>
+</div>
+<div style="margin-top:18px;padding:14px;background:var(--ornbg);border-radius:12px;border:1px solid #fde68a;display:flex;align-items:flex-start;gap:10px">
+<i class="fas fa-info-circle" style="color:var(--orn);margin-top:2px;flex-shrink:0"></i>
+<p style="font-size:12px;color:var(--orn);line-height:1.6">এই কোডটি পাসওয়ার্ড ভুলে গেলে পুনরুদ্ধারের একমাত্র উপায়। কোডটি নিরাপদ জায়গায় সংরক্ষণ করুন। কোড পরিবর্তন করতে নিচের ফর্ম ব্যবহার করুন।</p>
+</div>
+</div>
+
+<!-- ভেরিফিকেশন কোড পরিবর্তন -->
+<div class="cd stg" style="padding:28px;margin-top:20px">
+<h3 style="font-size:16px;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:10px;color:var(--blu)"><i class="fas fa-key"></i> ভেরিফিকেশন কোড পরিবর্তন</h3>
+<div class="fg" style="max-width:350px;margin-bottom:18px"><label class="fl">বর্তমান ভেরিফিকেশন কোড</label><input type="text" id="vcOld" class="fi" placeholder="বর্তমান কোড দিন" maxlength="10"></div>
+<div class="fg" style="max-width:350px;margin-bottom:18px"><label class="fl">নতুন ভেরিফিকেশন কোড</label><input type="text" id="vcNew" class="fi" placeholder="নতুন ৪-১০ ডিজিট কোড" maxlength="10"></div>
+<button class="bt bt-w" onclick="hVCChange()"><i class="fas fa-key"></i> কোড আপডেট করুন</button>
+</div>
+
+<!-- পাসওয়ার্ড পরিবর্তন -->
+<div class="cd stg" style="padding:28px;margin-top:20px;border:1.5px solid var(--redl);border-left:4px solid var(--red)">
+<h3 style="font-size:16px;font-weight:800;margin-bottom:20px;color:var(--red);display:flex;align-items:center;gap:10px"><i class="fas fa-lock"></i> পাসওয়ার্ড পরিবর্তন</h3>
+<div style="display:grid;gap:14px;max-width:400px">
+<div class="fg"><label class="fl">বর্তমান পাসওয়ার্ড</label><input type="password" id="cpP" class="fi" placeholder="বর্তমান পাসওয়ার্ড"></div>
+<div class="fg"><label class="fl">নতুন পাসওয়ার্ড</label><input type="password" id="nwP" class="fi" placeholder="নতুন পাসওয়ার্ড"></div>
+<div class="fg"><label class="fl">নতুন পাসওয়ার্ড নিশ্চিত</label><input type="password" id="cfP" class="fi" placeholder="আবার লিখুন"></div>
+<button class="bt bt-d" onclick="hPC()"><i class="fas fa-key"></i> পাসওয়ার্ড পরিবর্তন</button>
+</div>
+</div>
+</div>
+</section>
+
+<!-- ধার নেওয়া -->
+<section class="ps" id="pg-borrow">
+<div class="ph"><div class="pt"><div class="ti" style="background:var(--blubg);color:var(--blu)"><i class="fas fa-hand-holding-dollar"></i></div> ধার নেওয়া</div><p class="pst">অন্যের কাছ থেকে টাকা ধার নেওয়ার রেকর্ড</p></div>
+<div class="gl" style="margin:0 28px 22px"></div>
+<div style="padding:0 28px 28px">
+<div class="cd stg" style="padding:26px;margin-bottom:22px">
+<h3 style="font-size:15.5px;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:9px"><i class="fas fa-plus-circle" style="color:var(--blu)"></i> নতুন ধার নিন</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div class="fg"><label class="fl">ব্যক্তির নাম</label><input type="text" id="bPe" class="fi" placeholder="কার কাছ থেকে"></div>
+<div class="fg"><label class="fl">পরিমাণ (টাকা)</label><input type="number" id="bAm" class="fi" placeholder="০" min="1"></div>
+<div class="fg"><label class="fl">তারিখ</label><input type="date" id="bDt" class="fi"></div>
+<div class="fg"><label class="fl">নোট</label><input type="text" id="bNo" class="fi" placeholder="ঐচ্ছিক"></div>
+</div>
+<button class="bt bt-p" style="margin-top:18px" onclick="hAB()"><i class="fas fa-plus"></i> ধার সংরক্ষণ করুন</button>
+</div>
+<div class="cd stg" style="padding:22px"><h3 style="font-size:15.5px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:9px"><i class="fas fa-list" style="color:var(--blu)"></i> ধার নেওয়ার তালিকা</h3><div id="bL"></div></div>
+</div>
+</section>
+
+<!-- ধার দেওয়া -->
+<section class="ps" id="pg-lend">
+<div class="ph"><div class="pt"><div class="ti" style="background:var(--pnkbg);color:var(--pnk)"><i class="fas fa-money-bill-transfer"></i></div> ধার দেওয়া</div><p class="pst">অন্যকে টাকা ধার দেওয়ার রেকর্ড</p></div>
+<div class="gl" style="margin:0 28px 22px"></div>
+<div style="padding:0 28px 28px">
+<div class="cd stg" style="padding:26px;margin-bottom:22px">
+<h3 style="font-size:15.5px;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:9px"><i class="fas fa-plus-circle" style="color:var(--pnk)"></i> নতুন ধার দিন</h3>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px">
+<div class="fg"><label class="fl">ব্যক্তির নাম</label><input type="text" id="lPe" class="fi" placeholder="কাকে ধার দিচ্ছেন"></div>
+<div class="fg"><label class="fl">পরিমাণ (টাকা)</label><input type="number" id="lAm" class="fi" placeholder="০" min="1"></div>
+<div class="fg"><label class="fl">তারিখ</label><input type="date" id="lDt" class="fi"></div>
+<div class="fg"><label class="fl">নোট</label><input type="text" id="lNo" class="fi" placeholder="ঐচ্ছিক"></div>
+</div>
+<button class="bt bt-p" style="margin-top:18px" onclick="hAL()"><i class="fas fa-plus"></i> ধার সংরক্ষণ করুন</button>
+</div>
+<div class="cd stg" style="padding:22px"><h3 style="font-size:15.5px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:9px"><i class="fas fa-list" style="color:var(--pnk)"></i> ধার দেওয়ার তালিকা</h3><div id="lL"></div></div>
+</div>
+</section>
+
+<!-- ধার পরিশোধ -->
+<section class="ps" id="pg-settle">
+<div class="ph"><div class="pt"><div class="ti" style="background:var(--grnbg);color:var(--grn)"><i class="fas fa-circle-check"></i></div> ধার পরিশোধ</div><p class="pst">পরিশোধের রেকর্ড রাখুন</p></div>
+<div class="gl" style="margin:0 28px 22px"></div>
+<div style="padding:0 28px 28px">
+<div class="cd stg" style="padding:26px;margin-bottom:22px">
+<h3 style="font-size:15.5px;font-weight:800;margin-bottom:20px;display:flex;align-items:center;gap:9px"><i class="fas fa-check-double" style="color:var(--grn)"></i> পরিশোধ করুন</h3>
+<div class="fg" style="margin-bottom:16px"><label class="fl">লেনদেন নির্বাচন</label><select id="sSl" class="fi" onchange="hSS()"><option value="">-- পেন্ডিং লেনদেন --</option></select></div>
+<div id="sD" style="display:none" class="sdc">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:11px;font-size:13px;position:relative;z-index:1">
+<div><span style="color:var(--g500)">ব্যক্তি:</span> <strong id="sDP">-</strong></div>
+<div><span style="color:var(--g500)">ধরন:</span> <span id="sDT">-</span></div>
+<div><span style="color:var(--g500)">মোট ধার:</span> <strong id="sDTot">-</strong></div>
+<div><span style="color:var(--g500)">পরিশোধ:</span> <strong id="sDSt" style="color:var(--grn)">-</strong></div>
+</div>
+<div style="margin-top:13px;padding-top:13px;border-top:1.5px dashed var(--pbr);display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1">
+<span style="font-size:15px;font-weight:800;color:var(--red)">বাকি: <span id="sDR">-</span></span>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+<div class="fg"><label class="fl">পরিমাণ (টাকা)</label><input type="number" id="sAm" class="fi" placeholder="০" min="1"></div>
+<div class="fg"><label class="fl">তারিখ</label><input type="date" id="sDt" class="fi"></div>
+</div>
+<div class="fg" style="margin-top:14px"><label class="fl">নোট</label><input type="text" id="sNo" class="fi" placeholder="ঐচ্ছিক"></div>
+<button class="bt bt-p" style="margin-top:18px" onclick="hAS()"><i class="fas fa-check"></i> পরিশোধ সংরক্ষণ</button>
+</div>
+<div class="cd stg" style="padding:22px"><h3 style="font-size:15.5px;font-weight:800;margin-bottom:16px;display:flex;align-items:center;gap:9px"><i class="fas fa-list-check" style="color:var(--grn)"></i> পরিশোধের তালিকা</h3><div id="sL"></div></div>
+</div>
+</section>
+
+<!-- রিপোর্ট -->
+<section class="ps" id="pg-report">
+<div class="ph"><div class="pt"><div class="ti" style="background:var(--ornbg);color:var(--orn)"><i class="fas fa-chart-pie"></i></div> রিপোর্ট</div><p class="pst">সকল লেনদেনের সম্পূর্ণ বিশ্লেষণ</p></div>
+<div class="gl" style="margin:0 28px 22px"></div>
+<div style="padding:0 28px 28px">
+<div class="cd stg" style="padding:18px;margin-bottom:20px">
+<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:end">
+<div class="fg" style="flex:1;min-width:140px"><label class="fl">ধরন</label><select id="rT" class="fi" onchange="rRp()"><option value="all">সব ধরন</option><option value="borrow">ধার নেওয়া</option><option value="lend">ধার দেওয়া</option><option value="settle">পরিশোধ</option></select></div>
+<div class="fg" style="flex:1;min-width:140px"><label class="fl">স্ট্যাটাস</label><select id="rS" class="fi" onchange="rRp()"><option value="all">সব স্ট্যাটাস</option><option value="pending">পেন্ডিং</option><option value="complete">সম্পন্ন</option></select></div>
+<div class="fg" style="flex:1;min-width:160px"><label class="fl">খুঁজুন</label><input type="text" id="rQ" class="fi" placeholder="নাম দিয়ে..." oninput="rRp()"></div>
+</div>
+</div>
+<div class="stg" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:14px;margin-bottom:20px" id="rSt"></div>
+<div class="cd stg" style="padding:22px;overflow-x:auto"><div id="rTb"></div></div>
+</div>
+</section>
+
+</div>
+</div>
+
+<!-- মোডাল -->
+<div class="mo" id="mO" onclick="if(event.target===this)cM()"><div class="mb" id="mB"></div></div>
+
+<!-- ইনভয়েস -->
+<div class="inv" id="invR">
+<div style="background:linear-gradient(135deg,var(--pd),var(--pm));color:#fff;padding:28px;text-align:center;position:relative;overflow:hidden">
+<div style="position:absolute;inset:0;background:url('data:image/svg+xml,%3Csvg width=\'40\' height=\'40\' viewBox=\'0 0 40 40\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.04\'%3E%3Ccircle cx=\'20\' cy=\'20\' r=\'3\'/%3E%3C/g%3E%3C/svg%3E')"></div>
+<div style="font-size:22px;font-weight:900;position:relative">টাকা ব্যবস্থাপনা PRO</div>
+<div style="font-size:12px;opacity:.7;margin-top:5px;position:relative">লেনদেন রসিদ / Invoice</div>
+</div>
+<div style="padding:28px" id="invB"></div>
+<div style="background:var(--pbg);padding:16px;text-align:center;border-top:3px solid var(--p)">
+<div style="font-size:12px;color:var(--pd);font-weight:600">স্বয়ংক্রিয়ভাবে তৈরি</div>
+<div style="font-size:10px;color:var(--g500);margin-top:3px" id="invF"></div>
+</div>
+</div>
+
+<script>
+/* ===== ডেটাবেস লেয়ার ===== */
+const D={
+    gU(){try{return JSON.parse(localStorage.getItem('tu')||'[]')}catch(e){return[]}},
+    sU(u){try{localStorage.setItem('tu',JSON.stringify(u))}catch(e){console.error('Storage error:',e)}},
+    gT(){try{return JSON.parse(localStorage.getItem('tt')||'[]')}catch(e){return[]}},
+    sT(t){try{localStorage.setItem('tt',JSON.stringify(t))}catch(e){console.error('Storage error:',e)}},
+    gI(){return localStorage.getItem('ti')||''},
+    sI(i){localStorage.setItem('ti',i)},
+    cI(){localStorage.removeItem('ti')},
+    fU(id){return this.gU().find(u=>u.id===id)||null},
+    uT(uid){return this.gT().filter(t=>t.uid===uid)},
+    gid(){return 'i'+Date.now()+'_'+Math.random().toString(36).substr(2,6)}
+};
+
+/* ===== ভেরিফিকেশন কোড দেখানো/লুকানো স্টেট ===== */
+let _vcVisible = false;
+
+function tgVCShow(){
+    _vcVisible = !_vcVisible;
+    rVCDisplay();
+}
+
+function rVCDisplay(){
+    const u = D.fU(D.gI());
+    if(!u) return;
+    const code = u.vcode || 'সেট করা হয়নি';
+    const area = document.getElementById('vcShowArea');
+    const icon = document.getElementById('vcEyeIcon');
+    const text = document.getElementById('vcToggleText');
+    if(!code || code === 'সেট করা হয়নি'){
+        area.innerHTML = '<div class="vc-masked" style="color:var(--orn);font-size:16px;letter-spacing:1px;font-family:Noto Sans Bengali,sans-serif">কোনো কোড সেট করা হয়নি</div>';
+        icon.className = 'fas fa-eye';
+        text.textContent = 'কোড দেখুন';
+        return;
+    }
+    if(_vcVisible){
+        const masked = code.split('').map((c,i)=>`<span style="display:inline-block;animation:cR .4s cubic-bezier(.16,1,.3,1) ${i*0.06}s both">${c}</span>`).join('');
+        area.innerHTML = `<div class="vc-display">${masked}</div>`;
+        icon.className = 'fas fa-eye-slash';
+        text.textContent = 'কোড লুকান';
+    } else {
+        const masked = '●'.repeat(Math.min(code.length, 12));
+        area.innerHTML = `<div class="vc-masked">${masked}</div>`;
+        icon.className = 'fas fa-eye';
+        text.textContent = 'কোড দেখুন';
+    }
+}
+
+/* ===== টোস্ট নোটিফিকেশন ===== */
+function toast(m,t='s'){
+    const c=document.getElementById('TC'),e=document.createElement('div');
+    const cls={s:'tt-s',e:'tt-e',w:'tt-w'};
+    const ic={s:'fa-check-circle',e:'fa-times-circle',w:'fa-exclamation-triangle'};
+    e.className='tt '+(cls[t]||cls.s);
+    e.innerHTML=`<i class="fas ${ic[t]||ic.s}"></i><span>${m}</span>`;
+    c.appendChild(e);
+    setTimeout(()=>{e.style.opacity='0';e.style.transform='translateX(60px) scale(.9)';e.style.transition='all .4s cubic-bezier(.16,1,.3,1)';setTimeout(()=>e.remove(),400)},3800);
+}
+
+/* ===== মোডাল ===== */
+function oM(h){document.getElementById('mB').innerHTML=h;document.getElementById('mO').classList.add('show')}
+function cM(){document.getElementById('mO').classList.remove('show')}
+
+/* ===== কাউন্টার অ্যানিমেশন ===== */
+function aCnt(el,tgt,dur=750){
+    if(!tgt||tgt===0){el.textContent='৳০';return}
+    const sT=performance.now();
+    function tk(n){const e=n-sT,p=Math.min(e/dur,1),es=1-Math.pow(1-p,4),c=Math.round(tgt*es);el.textContent='৳'+c.toLocaleString('bn-BD');if(p<1)requestAnimationFrame(tk)}
+    requestAnimationFrame(tk);
+}
+
+/* ===== ফরম্যাটিং হেল্পার ===== */
+function fT(n){return '৳'+Number(n||0).toLocaleString('bn-BD')}
+function fD(d){if(!d)return '-';try{return new Date(d+'T00:00:00').toLocaleDateString('bn-BD',{year:'numeric',month:'short',day:'numeric'})}catch(e){return d}}
+function tL(t){return{borrow:'ধার নেওয়া',lend:'ধার দেওয়া',settle:'পরিশোধ'}[t]||t}
+function tB(t){return `<span class="bdg bdg-${t==='borrow'?'b':t==='lend'?'l':'s'}">${tL(t)}</span>`}
+function sB(s){return `<span class="bdg bdg-${s==='complete'?'c':'p'}"><span class="pd" style="background:${s==='complete'?'var(--grn)':'var(--orn)'}"></span>${s==='complete'?'সম্পন্ন':'পেন্ডিং'}</span>`}
+function tS(){return new Date().toISOString().split('T')[0]}
+
+function aB(id){
+    return `<div class="ab">
+    <button class="bt bt-o bt-s" onclick="vTx('${id}')" title="দেখুন"><i class="fas fa-eye"></i></button>
+    <button class="bt bt-o bt-s" style="color:var(--blu);border-color:var(--blul)" onclick="eTx('${id}')" title="সম্পাদনা"><i class="fas fa-pen"></i></button>
+    <button class="bt bt-o bt-s" style="color:var(--grn);border-color:#BBF7D0" onclick="dInv('${id}')" title="ইনভয়েস"><i class="fas fa-image"></i></button>
+    <button class="bt bt-d bt-s" onclick="dTx('${id}')" title="মুছুন"><i class="fas fa-trash-can"></i></button>
+    </div>`;
+}
+
+function mClose(){return `<button onclick="cM()" style="background:var(--g100);border:none;width:36px;height:36px;border-radius:10px;cursor:pointer;font-size:18px;color:var(--g500);display:flex;align-items:center;justify-content:center;transition:all .2s;flex-shrink:0" onmouseover="this.style.background='var(--g200)'" onmouseout="this.style.background='var(--g100)'">&times;</button>`}
+
+/* ===== অথেনটিকেশন ===== */
+function sAT(tab){
+    const tabs=document.querySelectorAll('.atab');
+    const idx=tab==='login'?0:tab==='signup'?1:2;
+    tabs.forEach((t,i)=>t.classList.toggle('active',i===idx));
+    document.getElementById('fLogin').style.display=tab==='login'?'block':'none';
+    document.getElementById('fSignup').style.display=tab==='signup'?'block':'none';
+    document.getElementById('fForgot').style.display=tab==='forgot'?'block':'none';
+    if(tab==='forgot'){document.getElementById('forgotStep1').style.display='block';document.getElementById('forgotStep2').style.display='none'}
+}
+
+function hSignup(){
+    const n=document.getElementById('sN').value.trim(),e=document.getElementById('sE').value.trim(),
+    ph=document.getElementById('sPh').value.trim(),ad=document.getElementById('sAd').value.trim(),
+    p=document.getElementById('sP').value,vc=document.getElementById('sVC').value.trim();
+    if(!n){toast('নাম দিন','e');return}
+    if(!e||!e.includes('@')){toast('সঠিক ইমেইল দিন','e');return}
+    if(p.length<6){toast('পাসওয়ার্ড কমপক্ষে ৬ ডিজিট','e');return}
+    if(!vc||vc.length<4){toast('ভেরিফিকেশন কোড কমপক্ষে ৪ ডিজিট দিন','e');return}
+    if(vc.length>10){toast('ভেরিফিকেশন কোড সর্বোচ্চ ১০ ডিজিট','e');return}
+    if(!/^[a-zA-Z0-9]+$/.test(vc)){toast('কোডে শুধু ইংরেজি অক্ষর ও সংখ্যা দিন','e');return}
+    const us=D.gU();if(us.find(u=>u.email===e.toLowerCase())){toast('এই ইমেইল দিয়ে একাউন্ট আছে','e');return}
+    const u={id:D.gid(),name:n,email:e.toLowerCase(),phone:ph,address:ad,password:p,vcode:vc,createdAt:Date.now()};
+    us.push(u);D.sU(us);D.sI(u.id);
+    /* ফর্ম ক্লিয়ার */
+    document.getElementById('sN').value='';document.getElementById('sE').value='';document.getElementById('sPh').value='';document.getElementById('sAd').value='';document.getElementById('sP').value='';document.getElementById('sVC').value='';
+    toast('একাউন্ট তৈরি সফল!');initApp();
+}
+
+function hLogin(){
+    const e=document.getElementById('lE').value.trim().toLowerCase(),p=document.getElementById('lP').value;
+    if(!e||!p){toast('ইমেইল ও পাসওয়ার্ড দিন','e');return}
+    const u=D.gU().find(x=>x.email===e&&x.password===p);
+    if(!u){toast('ইমেইল বা পাসওয়ার্ড ভুল','e');return}
+    D.sI(u.id);document.getElementById('lE').value='';document.getElementById('lP').value='';
+    toast('সফলভাবে লগইন!');initApp();
+}
+
+/* ===== পাসওয়ার্ড রিসেট ===== */
+let _fU=null;
+function hForgotStep1(){
+    const e=document.getElementById('fE').value.trim().toLowerCase();
+    if(!e){toast('ইমেইল দিন','e');return}
+    const u=D.gU().find(x=>x.email===e);
+    if(!u){toast('এই ইমেইলে কোনো একাউন্ট নেই','e');return}
+    if(!u.vcode){toast('আপনার একাউন্টে ভেরিফিকেশন কোড সেট করা নেই। লগইন করে প্রোফাইল থেকে সেট করুন।','w');return}
+    _fU=u;
+    document.getElementById('fUName').textContent=u.name+' ('+u.email+')';
+    document.getElementById('forgotStep1').style.display='none';
+    document.getElementById('forgotStep2').style.display='block';
+}
+function hForgotStep2(){
+    if(!_fU)return;
+    const vc=document.getElementById('fVC').value.trim(),np=document.getElementById('fNP').value,cp=document.getElementById('fCP').value;
+    if(!vc){toast('ভেরিফিকেশন কোড দিন','e');return}
+    if(vc!==_fU.vcode){toast('ভেরিফিকেশন কোড ভুল!','e');return}
+    if(!np||np.length<6){toast('নতুন পাসওয়ার্ড কমপক্ষে ৬ ডিজিট','e');return}
+    if(np!==cp){toast('পাসওয়ার্ড মিলছে না','e');return}
+    const us=D.gU(),i=us.findIndex(x=>x.id===_fU.id);
+    if(i>=0){us[i].password=np;D.sU(us)}
+    _fU=null;
+    document.getElementById('fE').value='';document.getElementById('fVC').value='';document.getElementById('fNP').value='';document.getElementById('fCP').value='';
+    sAT('login');toast('পাসওয়ার্ড সফলভাবে পরিবর্তন হয়েছে!');
+}
+
+function hLogout(){D.cI();document.getElementById('mApp').style.display='none';document.getElementById('authP').style.display='flex';toast('লগআউট হয়েছে','w')}
+
+/* ===== নেভিগেশন ===== */
+function nav(pg){
+    document.querySelectorAll('.ps').forEach(s=>s.classList.remove('active'));
+    document.getElementById('pg-'+pg).classList.add('active');
+    document.querySelectorAll('.ni').forEach(n=>n.classList.toggle('active',n.dataset.p===pg));
+    const fn={home:rH,profile:rPf,borrow:rB,lend:rL,settle:rSt,report:rRp};
+    if(fn[pg])fn[pg]();
+    if(window.innerWidth<=768){document.getElementById('sb').classList.remove('open');document.getElementById('sbO').classList.remove('show')}
+    document.getElementById('mC').scrollTo({top:0,behavior:'smooth'});
+}
+
+function tgSB(){document.getElementById('sb').classList.toggle('open');document.getElementById('sbO').classList.toggle('show')}
+
+/* ===== মার্কি টিকার ===== */
+function rMq(){
+    const allTx=D.uT(D.gI());
+    const tBw=allTx.filter(t=>t.type==='borrow').reduce((s,t)=>s+t.amount,0);
+    const tLd=allTx.filter(t=>t.type==='lend').reduce((s,t)=>s+t.amount,0);
+    const tSt=allTx.filter(t=>t.type==='settle').reduce((s,t)=>s+t.amount,0);
+    const pendB=allTx.filter(t=>t.type==='borrow'&&t.status==='pending').reduce((s,t)=>s+(t.amount-(t.settledAmount||0)),0);
+    const pendL=allTx.filter(t=>t.type==='lend'&&t.status==='pending').reduce((s,t)=>s+(t.amount-(t.settledAmount||0)),0);
+    let html='';
+    html+=`<div class="mrq-i"><i class="fas fa-chart-bar"></i> মোট ধার নেওয়া: <span class="mrc mrc-b">${fT(tBw)}</span></div>`;
+    html+=`<div class="mrq-i"><i class="fas fa-chart-bar"></i> মোট ধার দেওয়া: <span class="mrc mrc-p">${fT(tLd)}</span></div>`;
+    html+=`<div class="mrq-i"><i class="fas fa-check-double"></i> মোট পরিশোধ: <span class="mrc mrc-g">${fT(tSt)}</span></div>`;
+    html+=`<div class="mrq-i"><i class="fas fa-triangle-exclamation"></i> নেওয়া বাকি: <span class="mrc mrc-r">${fT(pendB)}</span></div>`;
+    html+=`<div class="mrq-i"><i class="fas fa-triangle-exclamation"></i> দেওয়া বাকি: <span class="mrc mrc-o">${fT(pendL)}</span></div>`;
+    const rec=allTx.sort((a,b)=>b.createdAt-a.createdAt).slice(0,8);
+    rec.forEach(t=>{
+        const cls=t.type==='borrow'?'mrc-b':t.type==='lend'?'mrc-p':'mrc-g';
+        const icon=t.type==='borrow'?'fa-arrow-down':t.type==='lend'?'fa-arrow-up':'fa-check';
+        html+=`<div class="mrq-i"><i class="fas ${icon}"></i> ${t.personName} — ${tL(t.type)} <span class="mrc ${cls}">${fT(t.amount)}</span> ${fD(t.date)}</div>`;
+    });
+    document.getElementById('marquee').innerHTML=html+html;
+}
+
+/* ===== হোম পেজ ===== */
+function rH(){
+    const u=D.fU(D.gI()),tx=D.uT(D.gI());
+    const bw=tx.filter(t=>t.type==='borrow'),ld=tx.filter(t=>t.type==='lend'),st=tx.filter(t=>t.type==='settle');
+    const totalBw=bw.reduce((s,t)=>s+t.amount,0),totalLd=ld.reduce((s,t)=>s+t.amount,0),totalSt=st.reduce((s,t)=>s+t.amount,0);
+    const pBw=bw.filter(t=>t.status==='pending').reduce((s,t)=>s+(t.amount-(t.settledAmount||0)),0);
+    const pLd=ld.filter(t=>t.status==='pending').reduce((s,t)=>s+(t.amount-(t.settledAmount||0)),0);
+    const pendCnt=bw.filter(t=>t.status==='pending').length+ld.filter(t=>t.status==='pending').length;
+    document.getElementById('hG').textContent=`${u?u.name:''}, টাকা ব্যবস্থাপনায় স্বাগতম`;
+    document.getElementById('hSt').innerHTML=`
+    <div class="cd sc" style="padding:20px;border-left:4px solid var(--blu)">
+    <div class="si" style="background:var(--blubg);color:var(--blu)"><i class="fas fa-hand-holding-dollar"></i></div>
+    <div class="sl">মোট ধার নেওয়া</div><div class="sv" style="color:var(--blu)" data-c="${totalBw}">${fT(totalBw)}</div>
+    <div class="ss"><i class="fas fa-clock" style="font-size:10px"></i> পেন্ডিং: ${fT(pBw)}</div>
+    <div style="position:absolute;right:-18px;bottom:-18px;width:95px;height:95px;border-radius:50%;background:var(--blu);opacity:.04"></div></div>
+    <div class="cd sc" style="padding:20px;border-left:4px solid var(--pnk)">
+    <div class="si" style="background:var(--pnkbg);color:var(--pnk)"><i class="fas fa-money-bill-transfer"></i></div>
+    <div class="sl">মোট ধার দেওয়া</div><div class="sv" style="color:var(--pnk)" data-c="${totalLd}">${fT(totalLd)}</div>
+    <div class="ss"><i class="fas fa-clock" style="font-size:10px"></i> পেন্ডিং: ${fT(pLd)}</div>
+    <div style="position:absolute;right:-18px;bottom:-18px;width:95px;height:95px;border-radius:50%;background:var(--pnk);opacity:.04"></div></div>
+    <div class="cd sc" style="padding:20px;border-left:4px solid var(--grn)">
+    <div class="si" style="background:var(--grnbg);color:var(--grn)"><i class="fas fa-check-double"></i></div>
+    <div class="sl">মোট পরিশোধ</div><div class="sv" style="color:var(--grn)" data-c="${totalSt}">${fT(totalSt)}</div>
+    <div class="ss"><i class="fas fa-receipt" style="font-size:10px"></i> ${st.length}টি পরিশোধ</div>
+    <div style="position:absolute;right:-18px;bottom:-18px;width:95px;height:95px;border-radius:50%;background:var(--grn);opacity:.04"></div></div>
+    <div class="cd sc" style="padding:20px;border-left:4px solid var(--red)">
+    <div class="si" style="background:var(--redbg);color:var(--red)"><i class="fas fa-triangle-exclamation"></i></div>
+    <div class="sl">মোট বাকি ধার</div><div class="sv" style="color:var(--red)" data-c="${pBw+pLd}">${fT(pBw+pLd)}</div>
+    <div class="ss"><i class="fas fa-hourglass-half" style="font-size:10px"></i> ${pendCnt}টি পেন্ডিং</div>
+    <div style="position:absolute;right:-18px;bottom:-18px;width:95px;height:95px;border-radius:50%;background:var(--red);opacity:.04"></div></div>`;
+    setTimeout(()=>{document.querySelectorAll('.sv[data-c]').forEach(el=>aCnt(el,parseInt(el.dataset.c)))},180);
+    const rec=tx.sort((a,b)=>b.createdAt-a.createdAt).slice(0,7);
+    if(!rec.length){document.getElementById('hRT').innerHTML='<div class="es"><i class="fas fa-inbox"></i><p>কোনো লেনদেন নেই। উপরের বাটন থেকে শুরু করুন!</p></div>';rMq();return}
+    let h='<div class="tw"><table><thead><tr><th>তারিখ</th><th>ব্যক্তি</th><th>ধরন</th><th>পরিমাণ</th><th>স্ট্যাটাস</th></tr></thead><tbody>';
+    rec.forEach(t=>{
+        const isS=t.type==='settle';
+        h+=`<tr style="cursor:pointer" onclick="vTx('${t.id}')"><td style="font-weight:500">${fD(t.date)}</td><td style="font-weight:700">${t.personName}</td><td>${tB(t.type)}</td><td style="font-weight:800">${fT(t.amount)}</td><td>${isS?tB(t.type):sB(t.status)}</td></tr>`;
+    });
+    h+='</tbody></table></div>';document.getElementById('hRT').innerHTML=h;
+    rMq();
+}
+
+/* ===== প্রোফাইল ===== */
+function rPf(){
+    const u=D.fU(D.gI());if(!u)return;
+    document.getElementById('pAv').textContent=u.name.charAt(0).toUpperCase();
+    document.getElementById('pDN').textContent=u.name;
+    document.getElementById('pDE').textContent=u.email;
+    document.getElementById('pNm').value=u.name;
+    document.getElementById('pEm').value=u.email;
+    document.getElementById('pPh').value=u.phone||'';
+    document.getElementById('pAd').value=u.address||'';
+    /* ভেরিফিকেশন কোড ডিসপ্লে রিসেট */
+    _vcVisible=false;
+    rVCDisplay();
+}
+function hPU(){
+    const n=document.getElementById('pNm').value.trim(),ph=document.getElementById('pPh').value.trim(),ad=document.getElementById('pAd').value.trim();
+    if(!n){toast('নাম দিন','e');return}
+    const us=D.gU(),i=us.findIndex(u=>u.id===D.gI());
+    if(i>=0){us[i].name=n;us[i].phone=ph;us[i].address=ad;D.sU(us);rPf();uSB();toast('প্রোফাইল আপডেট!')}
+}
+function hVCChange(){
+    const o=document.getElementById('vcOld').value.trim(),n=document.getElementById('vcNew').value.trim();
+    if(!o){toast('বর্তমান কোড দিন','e');return}
+    if(!n){toast('নতুন কোড দিন','e');return}
+    if(n.length<4){toast('নতুন কোড কমপক্ষে ৪ ডিজিট','e');return}
+    if(n.length>10){toast('নতুন কোড সর্বোচ্চ ১০ ডিজিট','e');return}
+    if(!/^[a-zA-Z0-9]+$/.test(n)){toast('কোডে শুধু ইংরেজি অক্ষর ও সংখ্যা দিন','e');return}
+    const us=D.gU(),i=us.findIndex(u=>u.id===D.gI());if(i<0)return;
+    if(us[i].vcode&&us[i].vcode!==o){toast('বর্তমান কোড ভুল','e');return}
+    us[i].vcode=n;D.sU(us);
+    document.getElementById('vcOld').value='';document.getElementById('vcNew').value='';
+    _vcVisible=false;rVCDisplay();
+    toast('ভেরিফিকেশন কোড আপডেট!');
+}
+function hPC(){
+    const c=document.getElementById('cpP').value,n=document.getElementById('nwP').value,cf=document.getElementById('cfP').value;
+    if(!c||!n||!cf){toast('সব ফিল্ড পূরণ করুন','e');return}
+    const us=D.gU(),i=us.findIndex(u=>u.id===D.gI());if(i<0)return;
+    if(us[i].password!==c){toast('বর্তমান পাসওয়ার্ড ভুল','e');return}
+    if(n.length<6){toast('নতুন পাসওয়ার্ড কমপক্ষে ৬ ডিজিট','e');return}
+    if(n!==cf){toast('পাসওয়ার্ড মিলছে না','e');return}
+    us[i].password=n;D.sU(us);
+    document.getElementById('cpP').value='';document.getElementById('nwP').value='';document.getElementById('cfP').value='';
+    toast('পাসওয়ার্ড পরিবর্তন!');
+}
+
+/* ===== ধার নেওয়া ===== */
+function hAB(){
+    const pe=document.getElementById('bPe').value.trim(),am=parseFloat(document.getElementById('bAm').value),
+    dt=document.getElementById('bDt').value,no=document.getElementById('bNo').value.trim();
+    if(!pe){toast('ব্যক্তির নাম দিন','e');return}
+    if(!am||am<=0||isNaN(am)){toast('সঠিক পরিমাণ দিন','e');return}
+    if(!dt){toast('তারিখ নির্বাচন করুন','e');return}
+    const t={id:D.gid(),uid:D.gI(),type:'borrow',personName:pe,amount:am,settledAmount:0,date:dt,note:no,status:'pending',createdAt:Date.now()};
+    const tx=D.gT();tx.push(t);D.sT(tx);
+    document.getElementById('bPe').value='';document.getElementById('bAm').value='';document.getElementById('bNo').value='';
+    toast('ধার নেওয়ার রেকর্ড সংরক্ষিত!');rB();rMq();
+}
+function rB(){
+    const tx=D.uT(D.gI()).filter(t=>t.type==='borrow').sort((a,b)=>b.createdAt-a.createdAt);
+    document.getElementById('bDt').value=tS();
+    if(!tx.length){document.getElementById('bL').innerHTML='<div class="es"><i class="fas fa-hand-holding-dollar"></i><p>কোনো রেকর্ড নেই</p></div>';return}
+    let h='<div class="tw"><table><thead><tr><th>তারিখ</th><th>ব্যক্তি</th><th>পরিমাণ</th><th>পরিশোধ</th><th>বাকি</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody>';
+    tx.forEach(t=>{const r=t.amount-(t.settledAmount||0);h+=`<tr><td style="font-weight:500">${fD(t.date)}</td><td style="font-weight:700">${t.personName}</td><td style="font-weight:800">${fT(t.amount)}</td><td style="color:var(--grn);font-weight:700">${fT(t.settledAmount||0)}</td><td style="color:${r>0?'var(--red)':'var(--grn)'};font-weight:800">${fT(r)}</td><td>${sB(t.status)}</td><td>${aB(t.id)}</td></tr>`});
+    h+='</tbody></table></div>';document.getElementById('bL').innerHTML=h;
+}
+
+/* ===== ধার দেওয়া ===== */
+function hAL(){
+    const pe=document.getElementById('lPe').value.trim(),am=parseFloat(document.getElementById('lAm').value),
+    dt=document.getElementById('lDt').value,no=document.getElementById('lNo').value.trim();
+    if(!pe){toast('ব্যক্তির নাম দিন','e');return}
+    if(!am||am<=0||isNaN(am)){toast('সঠিক পরিমাণ দিন','e');return}
+    if(!dt){toast('তারিখ নির্বাচন করুন','e');return}
+    const t={id:D.gid(),uid:D.gI(),type:'lend',personName:pe,amount:am,settledAmount:0,date:dt,note:no,status:'pending',createdAt:Date.now()};
+    const tx=D.gT();tx.push(t);D.sT(tx);
+    document.getElementById('lPe').value='';document.getElementById('lAm').value='';document.getElementById('lNo').value='';
+    toast('ধার দেওয়ার রেকর্ড সংরক্ষিত!');rL();rMq();
+}
+function rL(){
+    const tx=D.uT(D.gI()).filter(t=>t.type==='lend').sort((a,b)=>b.createdAt-a.createdAt);
+    document.getElementById('lDt').value=tS();
+    if(!tx.length){document.getElementById('lL').innerHTML='<div class="es"><i class="fas fa-money-bill-transfer"></i><p>কোনো রেকর্ড নেই</p></div>';return}
+    let h='<div class="tw"><table><thead><tr><th>তারিখ</th><th>ব্যক্তি</th><th>পরিমাণ</th><th>পরিশোধ</th><th>বাকি</th><th>স্ট্যাটাস</th><th>অ্যাকশন</th></tr></thead><tbody>';
+    tx.forEach(t=>{const r=t.amount-(t.settledAmount||0);h+=`<tr><td style="font-weight:500">${fD(t.date)}</td><td style="font-weight:700">${t.personName}</td><td style="font-weight:800">${fT(t.amount)}</td><td style="color:var(--grn);font-weight:700">${fT(t.settledAmount||0)}</td><td style="color:${r>0?'var(--red)':'var(--grn)'};font-weight:800">${fT(r)}</td><td>${sB(t.status)}</td><td>${aB(t.id)}</td></tr>`});
+    h+='</tbody></table></div>';document.getElementById('lL').innerHTML=h;
+}
+
+/* ===== ধার পরিশোধ ===== */
+function rSt(){
+    document.getElementById('sDt').value=tS();
+    const tx=D.uT(D.gI()).filter(t=>(t.type==='borrow'||t.type==='lend')&&t.status==='pending').sort((a,b)=>b.createdAt-a.createdAt);
+    const sel=document.getElementById('sSl');
+    sel.innerHTML='<option value="">-- পেন্ডিং লেনদেন ('+tx.length+'টি) --</option>';
+    if(tx.length){
+        const grp={};
+        tx.forEach(t=>{const r=t.amount-(t.settledAmount||0);if(r>0){if(!grp[t.personName])grp[t.personName]=[];grp[t.personName].push(t)}});
+        Object.keys(grp).sort().forEach(nm=>{
+            const og=document.createElement('optgroup');
+            og.label=nm+' — বাকি: '+fT(grp[nm].reduce((s,t)=>s+(t.amount-(t.settledAmount||0)),0));
+            grp[nm].forEach(t=>{const r=t.amount-(t.settledAmount||0);const o=document.createElement('option');o.value=t.id;o.textContent=tL(t.type)+' — '+fT(t.amount)+' (বাকি: '+fT(r)+') — '+fD(t.date);og.appendChild(o)});
+            sel.appendChild(og);
+        });
+    }
+    document.getElementById('sD').style.display='none';document.getElementById('sAm').value='';document.getElementById('sNo').value='';
+    /* পরিশোধ তালিকা */
+    const sTx=D.uT(D.gI()).filter(t=>t.type==='settle').sort((a,b)=>b.createdAt-a.createdAt);
+    if(!sTx.length){document.getElementById('sL').innerHTML='<div class="es"><i class="fas fa-circle-check"></i><p>কোনো পরিশোধের রেকর্ড নেই</p></div>';return}
+    let h='<div class="tw"><table><thead><tr><th>তারিখ</th><th>ব্যক্তি</th><th>পরিমাণ</th><th>সংযুক্ত</th><th>নোট</th><th>অ্যাকশন</th></tr></thead><tbody>';
+    sTx.forEach(t=>{
+        const lk=D.gT().find(x=>x.id===t.linkedTxnId);
+        const lkTxt=lk?tL(lk.type)+' '+fD(lk.date):'মুছে ফেলা হয়েছে';
+        h+=`<tr><td style="font-weight:500">${fD(t.date)}</td><td style="font-weight:700">${t.personName}</td><td style="font-weight:800;color:var(--grn)">${fT(t.amount)}</td><td style="font-size:11.5px">${lkTxt}</td><td style="font-size:11.5px;color:var(--g500);max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.note||'-'}</td><td>${aB(t.id)}</td></tr>`;
+    });
+    h+='</tbody></table></div>';document.getElementById('sL').innerHTML=h;
+}
+function hSS(){
+    const id=document.getElementById('sSl').value;
+    if(!id){document.getElementById('sD').style.display='none';document.getElementById('sAm').value='';return}
+    const t=D.gT().find(x=>x.id===id);if(!t)return;
+    const r=t.amount-(t.settledAmount||0);
+    document.getElementById('sDP').textContent=t.personName;
+    document.getElementById('sDT').innerHTML=tB(t.type);
+    document.getElementById('sDTot').textContent=fT(t.amount);
+    document.getElementById('sDSt').textContent=fT(t.settledAmount||0);
+    document.getElementById('sDR').textContent=fT(r);
+    document.getElementById('sD').style.display='block';
+    document.getElementById('sAm').value=r;
+    document.getElementById('sAm').max=r;
+    document.getElementById('sAm').min=1;
+}
+function hAS(){
+    const lid=document.getElementById('sSl').value,am=parseFloat(document.getElementById('sAm').value),
+    dt=document.getElementById('sDt').value,no=document.getElementById('sNo').value.trim();
+    if(!lid){toast('লেনদেন নির্বাচন করুন','e');return}
+    if(!am||am<=0||isNaN(am)){toast('সঠিক পরিমাণ দিন','e');return}
+    if(!dt){toast('তারিখ নির্বাচন করুন','e');return}
+    const tx=D.gT(),lkIdx=tx.findIndex(t=>t.id===lid);
+    if(lkIdx<0){toast('লেনদেন পাওয়া যায়নি','e');return}
+    const lk=tx[lkIdx];
+    const rem=lk.amount-(lk.settledAmount||0);
+    if(am>rem+0.01){toast('সর্বোচ্চ '+fT(Math.max(0,rem))+' পরিশোধ সম্ভব','e');return}
+    const st={id:D.gid(),uid:D.gI(),type:'settle',personName:lk.personName,amount:am,date:dt,note:no,linkedTxnId:lid,createdAt:Date.now()};
+    tx.push(st);
+    tx[lkIdx].settledAmount=(tx[lkIdx].settledAmount||0)+am;
+    if(tx[lkIdx].settledAmount>=tx[lkIdx].amount)tx[lkIdx].status='complete';
+    D.sT(tx);
+    const isFull=am>=rem-0.01;
+    toast(isFull?'সম্পূর্ণ পরিশোধ সম্পন্ন!':'আংশিক পরিশোধ সংরক্ষিত!');
+    rSt();rMq();
+}
+
+/* ===== রিপোর্ট ===== */
+function rRp(){
+    const tf=document.getElementById('rT').value,sf=document.getElementById('rS').value,qf=document.getElementById('rQ').value.trim().toLowerCase();
+    let tx=D.uT(D.gI()).sort((a,b)=>b.createdAt-a.createdAt);
+    if(tf!=='all')tx=tx.filter(t=>t.type===tf);
+    if(sf!=='all')tx=tx.filter(t=>t.status===sf);
+    if(qf)tx=tx.filter(t=>t.personName.toLowerCase().includes(qf));
+    const aTx=D.uT(D.gI());
+    const tBw=aTx.filter(t=>t.type==='borrow').reduce((s,t)=>s+t.amount,0);
+    const tLd=aTx.filter(t=>t.type==='lend').reduce((s,t)=>s+t.amount,0);
+    const tSt=aTx.filter(t=>t.type==='settle').reduce((s,t)=>s+t.amount,0);
+    const pC=aTx.filter(t=>t.status==='pending').length,cC=aTx.filter(t=>t.status==='complete').length;
+    document.getElementById('rSt').innerHTML=`
+    <div class="cd sc" style="padding:17px;border-left:4px solid var(--blu)"><div class="sl">মোট ধার নেওয়া</div><div class="sv" style="color:var(--blu);font-size:21px" data-c="${tBw}">${fT(tBw)}</div><div style="position:absolute;right:-14px;bottom:-14px;width:75px;height:75px;border-radius:50%;background:var(--blu);opacity:.03"></div></div>
+    <div class="cd sc" style="padding:17px;border-left:4px solid var(--pnk)"><div class="sl">মোট ধার দেওয়া</div><div class="sv" style="color:var(--pnk);font-size:21px" data-c="${tLd}">${fT(tLd)}</div><div style="position:absolute;right:-14px;bottom:-14px;width:75px;height:75px;border-radius:50%;background:var(--pnk);opacity:.03"></div></div>
+    <div class="cd sc" style="padding:17px;border-left:4px solid var(--grn)"><div class="sl">মোট পরিশোধ</div><div class="sv" style="color:var(--grn);font-size:21px" data-c="${tSt}">${fT(tSt)}</div><div style="position:absolute;right:-14px;bottom:-14px;width:75px;height:75px;border-radius:50%;background:var(--grn);opacity:.03"></div></div>
+    <div class="cd sc" style="padding:17px;border-left:4px solid var(--orn)"><div class="sl">পেন্ডিং / সম্পন্ন</div><div class="sv" style="color:var(--orn);font-size:21px">${pC} / ${cC}</div><div style="position:absolute;right:-14px;bottom:-14px;width:75px;height:75px;border-radius:50%;background:var(--orn);opacity:.03"></div></div>`;
+    setTimeout(()=>{document.querySelectorAll('.sv[data-c]').forEach(el=>aCnt(el,parseInt(el.dataset.c)))},120);
+    if(!tx.length){document.getElementById('rTb').innerHTML='<div class="es"><i class="fas fa-chart-pie"></i><p>কোনো লেনদেন পাওয়া যায়নি</p></div>';return}
+    let h='<div class="tw"><table><thead><tr><th>তারিখ</th><th>ব্যক্তি</th><th>ধরন</th><th>পরিমাণ</th><th>পরিশোধ</th><th>বাকি</th><th>স্ট্যাটাস</th><th>নোট</th><th>অ্যাকশন</th></tr></thead><tbody>';
+    tx.forEach(t=>{
+        const isS=t.type==='settle';
+        const rm=isS?0:t.amount-(t.settledAmount||0);
+        h+=`<tr><td style="font-weight:500">${fD(t.date)}</td><td style="font-weight:700">${t.personName}</td><td>${tB(t.type)}</td><td style="font-weight:800">${fT(t.amount)}</td><td style="color:var(--grn);font-weight:700">${isS?'—':fT(t.settledAmount||0)}</td><td style="color:${rm>0?'var(--red)':'var(--grn)'};font-weight:800">${isS?'—':fT(rm)}</td><td>${isS?tB(t.type):sB(t.status)}</td><td style="font-size:11.5px;color:var(--g500);max-width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${(t.note||'').replace(/"/g,'&quot;')}">${t.note||'-'}</td><td>${aB(t.id)}</td></tr>`;
+    });
+    h+='</tbody></table></div>';document.getElementById('rTb').innerHTML=h;
+}
+
+/* ===== ভিউ ট্রানজেকশন ===== */
+function vTx(id){
+    const t=D.gT().find(x=>x.id===id);if(!t)return;
+    const isS=t.type==='settle',lk=isS?D.gT().find(x=>x.id===t.linkedTxnId):null;
+    const rm=isS?0:t.amount-(t.settledAmount||0);
+    oM(`<div style="padding:30px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px"><h3 style="font-size:18px;font-weight:800">লেনদেনের বিবরণ</h3>${mClose()}</div>
+    <div style="display:flex;justify-content:center;gap:10px;margin-bottom:20px">${tB(t.type)} ${isS?'':sB(t.status)}</div>
+    <div style="background:linear-gradient(135deg,var(--pbg),#f0fdf8);border-radius:16px;padding:24px;margin-bottom:20px;position:relative;overflow:hidden">
+    <div style="position:absolute;top:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:var(--plr);opacity:.08"></div>
+    <div style="text-align:center;position:relative"><div style="font-size:12.5px;color:var(--g500);font-weight:600">পরিমাণ</div><div style="font-size:38px;font-weight:900;color:var(--pd);margin-top:6px">${fT(t.amount)}</div></div>
+    ${!isS?`<div style="display:flex;justify-content:center;gap:24px;font-size:13px;margin-top:16px;position:relative">
+    <div style="background:var(--w);padding:8px 16px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.04)"><span style="color:var(--g500)">পরিশোধ:</span> <strong style="color:var(--grn)">${fT(t.settledAmount||0)}</strong></div>
+    <div style="background:var(--w);padding:8px 16px;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.04)"><span style="color:var(--g500)">বাকি:</span> <strong style="color:${rm>0?'var(--red)':'var(--grn)'}">${fT(rm)}</strong></div></div>`:''}</div>
+    <div style="display:grid;gap:3px;font-size:13.5px">
+    <div style="display:flex;justify-content:space-between;padding:12px 16px;background:var(--g50);border-radius:10px"><span style="color:var(--g500)"><i class="fas fa-calendar" style="width:18px;margin-right:6px"></i>তারিখ</span><strong>${fD(t.date)}</strong></div>
+    <div style="display:flex;justify-content:space-between;padding:12px 16px;border-radius:10px"><span style="color:var(--g500)"><i class="fas fa-user" style="width:18px;margin-right:6px"></i>ব্যক্তি</span><strong>${t.personName}</strong></div>
+    <div style="display:flex;justify-content:space-between;padding:12px 16px;background:var(--g50);border-radius:10px"><span style="color:var(--g500)"><i class="fas fa-sticky-note" style="width:18px;margin-right:6px"></i>নোট</span><strong>${t.note||'—'}</strong></div>
+    ${lk?`<div style="display:flex;justify-content:space-between;padding:12px 16px;border-radius:10px"><span style="color:var(--g500)"><i class="fas fa-link" style="width:18px;margin-right:6px"></i>সংযুক্ত</span><strong>${tL(lk.type)} — ${fT(lk.amount)} (${fD(lk.date)})</strong></div>`:''}
+    <div style="display:flex;justify-content:space-between;padding:12px 16px;background:var(--g50);border-radius:10px"><span style="color:var(--g500)"><i class="fas fa-fingerprint" style="width:18px;margin-right:6px"></i>আইডি</span><strong style="font-size:11px;font-family:monospace">${t.id.substr(-10)}</strong></div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:24px;justify-content:center;flex-wrap:wrap">
+    <button class="bt bt-p" onclick="cM();dInv('${t.id}')"><i class="fas fa-image"></i> ইনভয়েস</button>
+    <button class="bt bt-o" onclick="cM();eTx('${t.id}')"><i class="fas fa-pen"></i> সম্পাদনা</button>
+    <button class="bt bt-g" onclick="cM()">বন্ধ</button></div></div>`);
+}
+
+/* ===== এডিট ট্রানজেকশন ===== */
+function eTx(id){
+    const t=D.gT().find(x=>x.id===id);if(!t)return;
+    const isS=t.type==='settle';
+    oM(`<div style="padding:30px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px"><h3 style="font-size:18px;font-weight:800">সম্পাদনা</h3>${mClose()}</div>
+    ${isS?`<div style="background:var(--blubg);border:1.5px solid var(--blul);border-radius:12px;padding:14px;margin-bottom:18px;font-size:13px;display:flex;align-items:center;gap:10px"><i class="fas fa-info-circle" style="color:var(--blu)"></i> পরিশোধের পরিমাণ পরিবর্তনলে সংযুক্ত লেনদেনের পরিশোধ স্বয়ংক্রিয়ভাবে আপডেট হবে।</div>`:''}
+    <div style="display:grid;gap:16px">
+    <div class="fg"><label class="fl">ব্যক্তির নাম</label><input type="text" id="ePe" class="fi ${isS?'fi-ro':''}" value="${t.personName}" ${isS?'readonly':''}></div>
+    <div class="fg"><label class="fl">${isS?'পরিশোধের পরিমাণ':'পরিমাণ'} (টাকা)</label><input type="number" id="eAm" class="fi" value="${t.amount}" min="1"></div>
+    <div class="fg"><label class="fl">তারিখ</label><input type="date" id="eDt" class="fi" value="${t.date}"></div>
+    <div class="fg"><label class="fl">নোট</label><input type="text" id="eNo" class="fi" value="${t.note||''}"></div>
+    </div>
+    <div style="display:flex;gap:12px;margin-top:24px;justify-content:flex-end;flex-wrap:wrap">
+    <button class="bt bt-g" onclick="cM()">বাতিল</button>
+    <button class="bt bt-p" onclick="sEd('${t.id}')"><i class="fas fa-save"></i> আপডেট</button></div></div>`);
+}
+function sEd(id){
+    const tx=D.gT(),i=tx.findIndex(t=>t.id===id);if(i<0)return;
+    const t=tx[i],na=parseFloat(document.getElementById('eAm').value),nd=document.getElementById('eDt').value,nn=document.getElementById('eNo').value.trim();
+    if(!na||na<=0||isNaN(na)){toast('সঠিক পরিমাণ দিন','e');return}
+    if(!nd){toast('তারিখ দিন','e');return}
+    if(t.type==='settle'){
+        /* পরিশোধ এডিট: সংযুক্ত লেনদেনের settledAmount আপডেট */
+        const oldAm=t.amount;
+        const lkIdx=tx.findIndex(x=>x.id===t.linkedTxnId);
+        if(lkIdx>=0){
+            tx[lkIdx].settledAmount=Math.max(0,(tx[lkIdx].settledAmount||0)-oldAm+na);
+            if(tx[lkIdx].settledAmount>=tx[lkIdx].amount)tx[lkIdx].status='complete';
+            else tx[lkIdx].status='pending';
+        }
+        t.amount=na;
+    }else{
+        /* ধার এডিট: পরিমাণ কমানো যাবে না যদি পরিশোধ বেশি হয় */
+        const curSettled=t.settledAmount||0;
+        if(na<curSettled){toast('পরিমাণ পরিশোধের চেয়ে কম হতে পারে না (পরিশোধ: '+fT(curSettled)+')','e');return}
+        t.amount=na;
+        if(curSettled>=t.amount)t.status='complete';
+        else t.status='pending';
+    }
+    t.date=nd;t.note=nn;D.sT(tx);cM();toast('লেনদেন আপডেট!');
+    const ap=document.querySelector('.ps.active')?.id?.replace('pg-','');if(ap)nav(ap);rMq();
+}
+
+/* ===== ডিলিট ট্রানজেকশন ===== */
+function dTx(id){
+    const t=D.gT().find(x=>x.id===id);if(!t)return;
+    const isS=t.type==='settle';
+    let warningHtml='';
+    if(!isS){
+        const linkedSettles=D.gT().filter(x=>x.linkedTxnId===id);
+        if(linkedSettles.length>0){
+            warningHtml=`<div style="background:var(--redbg);border:1.5px solid var(--redl);border-radius:12px;padding:14px;margin-bottom:20px;font-size:12.5px;color:var(--red);display:flex;align-items:flex-start;gap:10px"><i class="fas fa-exclamation-triangle" style="margin-top:2px;flex-shrink:0"></i><div><strong>${linkedSettles.length}টি সংযুক্ত পরিশোধ রেকর্ড মুছে যাবে</strong><br>মোট পরিশোধ: ${fT(linkedSettles.reduce((s,x)=>s+x.amount,0))}</div></div>`;
+        }
+    }else{
+        const lk=D.gT().find(x=>x.id===t.linkedTxnId);
+        if(lk){
+            warningHtml=`<div style="background:var(--ornbg);border:1.5px solid #fde68a;border-radius:12px;padding:14px;margin-bottom:20px;font-size:12.5px;color:var(--orn);display:flex;align-items:flex-start;gap:10px"><i class="fas fa-info-circle" style="margin-top:2px;flex-shrink:0"></i><div><strong>সংযুক্ত লেনদেনের পরিশোধ কমে যাবে</strong><br>${lk.personName} — ${tL(lk.type)}: ${fT(lk.amount)}</div></div>`;
+        }
+    }
+    oM(`<div style="padding:36px;text-align:center">
+    <div style="width:70px;height:70px;background:linear-gradient(135deg,var(--redbg),#fee2e2);border-radius:20px;display:flex;align-items:center;justify-content:center;margin:0 auto 20px"><i class="fas fa-trash-can" style="font-size:28px;color:var(--red)"></i></div>
+    <h3 style="font-size:18px;font-weight:800;margin-bottom:10px">মুছে ফেলতে চান?</h3>
+    <p style="color:var(--g500);font-size:13.5px;margin-bottom:8px">"${t.personName}" এর <strong>${fT(t.amount)}</strong> ${tL(t.type)}</p>
+    ${warningHtml}
+    <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+    <button class="bt bt-g" onclick="cM()">বাতিল</button>
+    <button class="bt bt-d" onclick="cDel('${t.id}')"><i class="fas fa-trash-can"></i> মুছুন</button></div></div>`);
+}
+function cDel(id){
+    let tx=D.gT(),t=tx.find(x=>x.id===id);if(!t)return;
+    if(t.type!=='settle'){
+        /* ধার মুছলে সংযুক্ত পরিশোধও মুছে ফেলুন */
+        tx=tx.filter(x=>x.linkedTxnId!==id);
+    }else{
+        /* পরিশোধ মুছলে সংযুক্ত লেনদেনের settledAmount কমান */
+        const lkIdx=tx.findIndex(x=>x.id===t.linkedTxnId);
+        if(lkIdx>=0){
+            tx[lkIdx].settledAmount=Math.max(0,(tx[lkIdx].settledAmount||0)-t.amount);
+            if(tx[lkIdx].settledAmount<tx[lkIdx].amount)tx[lkIdx].status='pending';
+        }
+    }
+    tx=tx.filter(x=>x.id!==id);D.sT(tx);cM();toast('মুছে ফেলা হয়েছে!','w');
+    const ap=document.querySelector('.ps.active')?.id?.replace('pg-','');if(ap)nav(ap);rMq();
+}
+
+/* ===== ইনভয়েস ডাউনলোড ===== */
+function dInv(id){
+    const t=D.gT().find(x=>x.id===id);if(!t)return;
+    const u=D.fU(D.gI()),isS=t.type==='settle',lk=isS?D.gT().find(x=>x.id===t.linkedTxnId):null;
+    const rm=isS?0:t.amount-(t.settledAmount||0);
+    document.getElementById('invB').innerHTML=`
+    <div style="border-bottom:2px dashed var(--g200);padding-bottom:14px;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--g500)">
+    <div>রসিদ: <strong style="color:var(--g900)">${t.id.substr(-8).toUpperCase()}</strong></div>
+    <div>তারিখ: <strong style="color:var(--g900)">${fD(t.date)}</strong></div></div></div>
+    <div style="text-align:center;margin-bottom:20px"><div style="font-size:12.5px;color:var(--g500);font-weight:600">লেনদেনের ধরন</div><div style="font-size:20px;font-weight:900;color:var(--pd);margin-top:5px">${tL(t.type)}</div></div>
+    <div style="background:linear-gradient(135deg,var(--pbg),#f0fdf8);border-radius:14px;padding:22px;margin-bottom:18px;text-align:center;border:1.5px solid var(--pbr)">
+    <div style="font-size:11.5px;color:var(--g500)">পরিমাণ</div>
+    <div style="font-size:40px;font-weight:900;color:var(--pd);margin-top:7px">${fT(t.amount)}</div></div>
+    <div style="display:grid;gap:7px;font-size:13.5px;margin-bottom:18px">
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--g100)"><span style="color:var(--g500)">ব্যক্তি</span><strong>${t.personName}</strong></div>
+    ${!isS?`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--g100)"><span style="color:var(--g500)">পরিশোধ</span><strong style="color:var(--grn)">${fT(t.settledAmount||0)}</strong></div>
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--g100)"><span style="color:var(--g500)">বাকি</span><strong style="color:${rm>0?'var(--red)':'var(--grn)'}">${fT(rm)}</strong></div>`:''}
+    <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--g100)"><span style="color:var(--g500)">স্ট্যাটাস</span><strong>${isS?'পরিশোধ হয়েছে':(t.status==='complete'?'সম্পন্ন':'পেন্ডিং')}</strong></div>
+    ${t.note?`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--g100)"><span style="color:var(--g500)">নোট</span><strong>${t.note}</strong></div>`:''}
+    ${lk?`<div style="display:flex;justify-content:space-between;padding:10px 0"><span style="color:var(--g500)">সংযুক্ত</span><strong>${tL(lk.type)} — ${fT(lk.amount)}</strong></div>`:''}
+    </div>
+    <div style="text-align:center;font-size:12px;color:var(--g500);border-top:2px solid var(--g200);padding-top:12px">প্রতিবেদক: ${u?u.name:'—'} | ${u?u.email:'—'}${u&&u.phone?' | '+u.phone:''}</div>`;
+    document.getElementById('invF').textContent='তারিখ: '+new Date().toLocaleString('bn-BD');
+    toast('ইনভয়েস তৈরি হচ্ছে...');
+    html2canvas(document.getElementById('invR'),{scale:2,backgroundColor:'#ffffff',useCORS:true,logging:false}).then(c=>{
+        const l=document.createElement('a');l.download=`invoice_${t.id.substr(-8)}.png`;l.href=c.toDataURL('image/png');l.click();
+        toast('ইনভয়েস ডাউনলোড হচ্ছে!');
+    }).catch(()=>toast('ইনভয়েস তৈরিতে সমস্যা','e'));
+}
+
+/* ===== সাইডবার আপডেট ===== */
+function uSB(){
+    const u=D.fU(D.gI());if(!u)return;
+    document.getElementById('sAv').textContent=u.name.charAt(0).toUpperCase();
+    document.getElementById('sNm').textContent=u.name;
+    document.getElementById('sEm').textContent=u.email;
+}
+
+/* ===== রিয়েলটাইম ক্লক ===== */
+function uClk(){
+    const now=new Date();
+    const opts={weekday:'short',year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:true};
+    document.getElementById('rtc').textContent=now.toLocaleString('bn-BD',opts);
+}
+
+/* ===== ইনিট ===== */
+function initApp(){
+    document.getElementById('authP').style.display='none';
+    document.getElementById('mApp').style.display='block';
+    uSB();nav('home');uClk();setInterval(uClk,1000);
+}
+function init(){
+    const uid=D.gI();
+    if(uid&&D.fU(uid)){initApp()}
+    else{D.cI();document.getElementById('authP').style.display='flex';document.getElementById('mApp').style.display='none'}
+}
+
+/* ===== কীবোর্ড শর্টকাট ===== */
+document.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&document.getElementById('authP').style.display!=='none'){
+        if(document.getElementById('fLogin').style.display!=='none'&&document.getElementById('fLogin').style.display!=='')hLogin();
+        else if(document.getElementById('fSignup').style.display!=='none'&&document.getElementById('fSignup').style.display!=='')hSignup();
+    }
+    if(e.key==='Escape')cM();
+});
+
+window.addEventListener('DOMContentLoaded',init);
+</script>
+</body>
+</html>
