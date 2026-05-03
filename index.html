@@ -24,6 +24,39 @@
 body{font-family:'Noto Sans Bengali',sans-serif;background:var(--g50);color:var(--g900);overflow-x:hidden;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
 ::-webkit-scrollbar{width:4px;height:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:var(--pl);border-radius:10px}
 
+/* ===== স্প্ল্যাশ স্ক্রিন ===== */
+.splash-overlay{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;transition:all .8s cubic-bezier(.4,0,.2,1);overflow:hidden}
+.splash-overlay.hide{opacity:0;transform:scale(1.05);pointer-events:none}
+.splash-bg{position:absolute;inset:0;background:linear-gradient(160deg,#011a14 0%,#022c22 20%,#064E3B 40%,#047857 65%,#059669 85%,#34D399 100%);z-index:0}
+.splash-bg::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M20 20h-2v-2h2v2zm0 14h-2v-2h2v2zm14-14h-2v-2h2v2zm0 14h-2v-2h2v2z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+.splash-particles{position:absolute;inset:0;z-index:1;overflow:hidden}
+.splash-particle{position:absolute;width:4px;height:4px;background:rgba(255,255,255,.3);border-radius:50%;animation:sFloat linear infinite}
+@keyframes sFloat{0%{transform:translateY(100vh) scale(0);opacity:0}10%{opacity:1}90%{opacity:1}100%{transform:translateY(-10vh) scale(1);opacity:0}}
+.splash-glow1{position:absolute;width:300px;height:300px;background:radial-gradient(circle,rgba(16,185,129,.3),transparent 70%);top:10%;left:10%;animation:sGlow 4s ease-in-out infinite;z-index:1}
+.splash-glow2{position:absolute;width:250px;height:250px;background:radial-gradient(circle,rgba(110,231,183,.2),transparent 70%);bottom:10%;right:10%;animation:sGlow 4s ease-in-out infinite reverse;z-index:1}
+@keyframes sGlow{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.3);opacity:1}}
+.splash-content{position:relative;z-index:2;text-align:center;padding:24px;max-width:520px}
+.splash-logo{width:80px;height:80px;background:rgba(255,255,255,.12);backdrop-filter:blur(16px);border-radius:22px;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;font-size:34px;color:#fff;border:1.5px solid rgba(255,255,255,.15);animation:sLogoBounce 2s ease-in-out infinite}
+@keyframes sLogoBounce{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+.splash-title{font-size:26px;font-weight:900;color:#fff;margin-bottom:6px;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+.splash-subtitle{font-size:13px;color:rgba(255,255,255,.7);margin-bottom:36px;letter-spacing:.5px}
+.splash-divider{width:60px;height:3px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.6),transparent);margin:0 auto 36px;border-radius:2px}
+.splash-quote-box{background:rgba(255,255,255,.08);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.12);border-radius:20px;padding:28px 24px;position:relative;overflow:hidden;animation:sQuoteIn 1s .5s cubic-bezier(.16,1,.3,1) both}
+.splash-quote-box::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:conic-gradient(from 0deg,transparent,rgba(16,185,129,.1),transparent,rgba(110,231,183,.1),transparent);animation:sQuoteRotate 8s linear infinite}
+@keyframes sQuoteRotate{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes sQuoteIn{from{opacity:0;transform:translateY(30px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.splash-quote-mark{font-size:48px;line-height:1;color:var(--plr);position:relative;z-index:1;margin-bottom:8px;font-family:Georgia,serif}
+.splash-quote-text{font-size:17px;font-weight:700;color:#fff;line-height:1.7;position:relative;z-index:1;text-shadow:0 1px 10px rgba(0,0,0,.2)}
+.splash-quote-author{font-size:12px;color:rgba(255,255,255,.5);margin-top:16px;position:relative;z-index:1;font-weight:500}
+.splash-timer{margin-top:32px;position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:10px}
+.splash-timer-bar{width:120px;height:3px;background:rgba(255,255,255,.15);border-radius:3px;overflow:hidden}
+.splash-timer-fill{height:100%;background:linear-gradient(90deg,var(--plr),#fff,var(--plr));border-radius:3px;animation:sTimerFill 6s linear forwards;width:100%}
+@keyframes sTimerFill{0%{width:100%}100%{width:0%}}
+.splash-timer-text{font-size:11px;color:rgba(255,255,255,.5);font-weight:500;min-width:24px}
+.splash-skip{margin-top:18px;position:relative;z-index:1}
+.splash-skip-btn{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);padding:8px 24px;border-radius:10px;font-size:12px;font-weight:600;cursor:pointer;transition:all .3s;font-family:'Noto Sans Bengali',sans-serif;backdrop-filter:blur(8px)}
+.splash-skip-btn:hover{background:rgba(255,255,255,.2);color:#fff;transform:scale(1.05)}
+
 .amb{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 .amb-o{position:absolute;border-radius:50%;filter:blur(90px);opacity:.1;animation:oF 22s ease-in-out infinite}
 .amb-o:nth-child(1){width:550px;height:550px;background:var(--pl);top:-180px;right:-120px}
@@ -162,6 +195,10 @@ tbody tr{transition:background .2s}
 .mobile-menu-btn{display:block}
 }
 @media(max-width:640px){
+.splash-title{font-size:20px}
+.splash-quote-text{font-size:15px}
+.splash-quote-box{padding:22px 18px}
+.splash-logo{width:64px;height:64px;font-size:28px;border-radius:18px}
 .abg{padding:8px}
 .acard{border-radius:20px}
 .ahdr{padding:22px 18px}
@@ -204,11 +241,37 @@ select.fi{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=
 </head>
 <body>
 
+<!-- ===== স্প্ল্যাশ স্ক্রিন ===== -->
+<div class="splash-overlay" id="splashScreen">
+    <div class="splash-bg"></div>
+    <div class="splash-particles" id="splashParticles"></div>
+    <div class="splash-glow1"></div>
+    <div class="splash-glow2"></div>
+    <div class="splash-content">
+        <div class="splash-logo"><i class="fas fa-wallet"></i></div>
+        <div class="splash-title">টাকা ব্যবস্থাপনা PRO</div>
+        <div class="splash-subtitle">উন্নত ধার লেনদেন ব্যবস্থাপনা সিস্টেম</div>
+        <div class="splash-divider"></div>
+        <div class="splash-quote-box">
+            <div class="splash-quote-mark">"</div>
+            <div class="splash-quote-text">পরিচয় দ্বারা কাজ কিছু সময়ের জন্য থাকে, কিন্তু কাজের দ্বারা পাওয়া পরিচয় সারা জীবন থাকে।</div>
+            <div class="splash-quote-author">— অনুপ্রেরণামূলক উক্তি</div>
+        </div>
+        <div class="splash-timer">
+            <div class="splash-timer-bar"><div class="splash-timer-fill" id="splashTimerFill"></div></div>
+            <div class="splash-timer-text" id="splashCountdown">৬</div>
+        </div>
+        <div class="splash-skip">
+            <button class="splash-skip-btn" onclick="hideSplash()"><i class="fas fa-forward" style="margin-right:6px"></i> এড়িয়ে যান</button>
+        </div>
+    </div>
+</div>
+
 <div class="amb"><div class="amb-o"></div><div class="amb-o"></div><div class="amb-o"></div></div>
 <div class="tc" id="TC"></div>
 
 <!-- অথেনটিকেশন -->
-<div id="authP" class="abg">
+<div id="authP" class="abg" style="display:none">
 <div class="acard">
 <div class="ahdr">
 <div class="li"><i class="fas fa-wallet"></i></div>
@@ -474,18 +537,56 @@ select.fi{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns=
 </div>
 
 <script>
+/* ===== স্প্ল্যাশ স্ক্রিন ===== */
+(function(){
+    /* পার্টিকেল তৈরি */
+    var pc=document.getElementById('splashParticles');
+    for(var i=0;i<25;i++){
+        var p=document.createElement('div');
+        p.className='splash-particle';
+        p.style.left=Math.random()*100+'%';
+        p.style.animationDuration=(4+Math.random()*6)+'s';
+        p.style.animationDelay=(Math.random()*5)+'s';
+        p.style.width=p.style.height=(2+Math.random()*4)+'px';
+        p.style.opacity=(0.2+Math.random()*0.4).toString();
+        pc.appendChild(p);
+    }
+    /* কাউন্টডাউন টাইমার */
+    var count=6;
+    var cdEl=document.getElementById('splashCountdown');
+    var iv=setInterval(function(){
+        count--;
+        if(cdEl)cdEl.textContent=count;
+        if(count<=0)clearInterval(iv);
+    },1000);
+    /* ৬ সেকেন্ড পর অটো হাইড */
+    setTimeout(function(){hideSplash()},6000);
+})();
+
+function hideSplash(){
+    var sp=document.getElementById('splashScreen');
+    if(!sp||sp.classList.contains('hide'))return;
+    sp.classList.add('hide');
+    setTimeout(function(){
+        sp.style.display='none';
+        /* লগইন চেক */
+        if(D.gI()&&D.fU(D.gI())){initApp()}
+        else{D.cI();document.getElementById('authP').style.display='flex';document.getElementById('mApp').style.display='none'}
+    },800);
+}
+
 /* ===== ডেটাবেস লেয়ার ===== */
-const D={
-    gU(){try{return JSON.parse(localStorage.getItem('tu')||'[]')}catch(e){return[]}},
-    sU(u){try{localStorage.setItem('tu',JSON.stringify(u))}catch(e){console.error(e)}},
-    gT(){try{return JSON.parse(localStorage.getItem('tt')||'[]')}catch(e){return[]}},
-    sT(t){try{localStorage.setItem('tt',JSON.stringify(t))}catch(e){console.error(e)}},
-    gI(){return localStorage.getItem('ti')||''},
-    sI(i){localStorage.setItem('ti',i)},
-    cI(){localStorage.removeItem('ti')},
-    fU(id){return this.gU().find(u=>u.id===id)||null},
-    uT(uid){return this.gT().filter(t=>t.uid===uid)},
-    gid(){return 'id'+Date.now()+'_'+Math.random().toString(36).substr(2,6)}
+var D={
+    gU:function(){try{return JSON.parse(localStorage.getItem('tu')||'[]')}catch(e){return[]}},
+    sU:function(u){try{localStorage.setItem('tu',JSON.stringify(u))}catch(e){console.error(e)}},
+    gT:function(){try{return JSON.parse(localStorage.getItem('tt')||'[]')}catch(e){return[]}},
+    sT:function(t){try{localStorage.setItem('tt',JSON.stringify(t))}catch(e){console.error(e)}},
+    gI:function(){return localStorage.getItem('ti')||''},
+    sI:function(i){localStorage.setItem('ti',i)},
+    cI:function(){localStorage.removeItem('ti')},
+    fU:function(id){var us=this.gU();for(var i=0;i<us.length;i++){if(us[i].id===id)return us[i]}return null},
+    uT:function(uid){var tx=this.gT(),r=[];for(var i=0;i<tx.length;i++){if(tx[i].uid===uid)r.push(tx[i])}return r},
+    gid:function(){return 'id'+Date.now()+'_'+Math.random().toString(36).substr(2,6)}
 };
 
 /* ===== টোস্ট ===== */
@@ -650,7 +751,6 @@ function hLogout(){
     D.cI();
     document.getElementById('mApp').style.display='none';
     document.getElementById('authP').style.display='flex';
-    /* ড্রয়ার বন্ধ করা */
     var dr=document.getElementById('mobileDrawer');
     if(dr.classList.contains('open'))toggleMobileMenu();
     toast('লগআউট','w');
@@ -833,8 +933,8 @@ function rSt(){
 function hSS(){
     var id=document.getElementById('sSl').value;
     if(!id){document.getElementById('sD').style.display='none';document.getElementById('sAm').value='';return}
-    var tx=D.gT(),t=null,tIdx=-1;
-    for(var i=0;i<tx.length;i++){if(tx[i].id===id){t=tx[i];tIdx=i;break}}
+    var tx=D.gT(),t=null;
+    for(var i=0;i<tx.length;i++){if(tx[i].id===id){t=tx[i];break}}
     if(!t)return;
     var r=t.amount-(t.settledAmount||0);
     document.getElementById('sDP').textContent='ব্যক্তি: '+t.personName;
@@ -947,8 +1047,7 @@ function dTx(id){
     '<button class="bt bt-d" onclick="cDel(\''+t.id+'\')">মুছুন</button></div></div>');
 }
 function cDel(id){
-    var tx=D.gT();
-    var tgt=null;
+    var tx=D.gT(),tgt=null;
     for(var i=0;i<tx.length;i++){if(tx[i].id===id){tgt=tx[i];break}}
     if(tgt&&tgt.type!=='settle'){tx=tx.filter(function(x){return x.linkedTxnId!==id})}
     tx=tx.filter(function(x){return x.id!==id});
@@ -991,11 +1090,6 @@ function initApp(){
     }
     nav('home');
 }
-
-window.onload=function(){
-    if(D.gI()&&D.fU(D.gI())){initApp()}
-    else{D.cI();document.getElementById('authP').style.display='flex';document.getElementById('mApp').style.display='none'}
-};
 
 /* ব্যাক বাটন হ্যান্ডলিং */
 window.addEventListener('popstate',function(){
